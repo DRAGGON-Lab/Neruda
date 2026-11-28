@@ -1,0 +1,220 @@
+{
+  "design": "DRAGGON Lab design v0.1",
+  "status": "candidate for PI review",
+  "source_revision": "087617d63633890584bcb1f81fa8b4107f575914",
+  "source_dirty_state": false,
+  "accepted_base": "7757475fffab4fcbb83c773c8f74d7c589704008",
+  "source_inputs": {
+    "examples/design-preview/src/article.tex": "12f3c8c7f3aa2873af3d53884376834ec33fd1b8a94b0a5917de8291c4351144",
+    "examples/design-preview/src/beamerthemeNerudaPreview.sty": "1eee3c72b4f065f4cc4b172866bc14e7c2f651c02da03802b7b99ff897ad9e61",
+    "examples/design-preview/src/handout.tex": "9b0b2ee3537a82723b43e1f669798bdd150bd5d56e72d5fa33215781c3227104",
+    "tex/neruda-palette.sty": "10e35f6d3f71352943ca04fee4a53b7b42c57e2eb9bac48a37ffcca4d1533379",
+    "examples/design-preview/src/neruda-preview-article.sty": "5101001c715f9008d16de3d9485c3681f2d597d948b8b37317e83704e50b1c3d",
+    "tex/neruda.sty": "2d8ce08fa793bbdb41d29d74734858257379a6cd951d2ce1ab8cda88ad4917e3",
+    "examples/design-preview/src/presentation.tex": "4bda5b526512a6fb9d0ba4289fe5de898b997a194cce82a8dd0b576a1fd9bc16",
+    "examples/design-preview/src/slides.tex": "28f8284e7e4e23512cb748e5960cd2a8d476b977f8d09731fe23d6181e5dda30",
+    "examples/design-preview/src/trajectory-preview.tex": "ee908de0a3e06acb6d09bec3e335a789dfc56ec47f6ab71b6875667285b68ccd",
+    "scripts/latex.py": "6d8085ec7cb5bb6932c9b7f7795a9e72699750d37d25d8483727d0ffd2f0c171",
+    "tools/texlive-lock.json": "c7495b4936a1eb16a40e8e64578463f091913426c98eb5831d2821f8e6b4f536"
+  },
+  "host": {
+    "os": "macOS 27.2.1 (26B131)",
+    "architecture": "arm64",
+    "python": "3.9.6",
+    "network_policy": "(version 1) (allow default) (deny network*)"
+  },
+  "renderer": {
+    "source": "examples/design-preview/render.swift",
+    "source_sha256": "448d58ed00351ecd04e48e789868af9585a728e3655156c2563152b542f9dab4",
+    "frameworks": {
+      "PDFKit": "1537.1.4",
+      "CoreGraphics": "2050.1.6"
+    },
+    "compiler": "Apple Swift 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
+    "width_px": 1500,
+    "color_space": "sRGB",
+    "grayscale_color_space": "genericGrayGamma2_2",
+    "comparison": "zero changed pixels in every repeated same-environment page raster"
+  },
+  "profiles": {
+    "article": {
+      "pdf": "article/article.pdf",
+      "pdf_sha256": "87eb7f8d9e7b6b91768b1f7c33e96a81488f13c9779910fb2f96619f9d683f05",
+      "media_box_pt": [
+        595.276,
+        841.89
+      ],
+      "page_count": 1,
+      "pages": [
+        {
+          "page": 1,
+          "dimensions_px": [
+            1500,
+            2122
+          ],
+          "images": {
+            "color": {
+              "path": "article/page-1-color.png",
+              "sha256": "81966da4447f51c062474b526375aa6f1738baffc9b0a8bcaf84f2d71ea977e4"
+            },
+            "gray": {
+              "path": "article/page-1-gray.png",
+              "sha256": "a83efc305c86676ae906761861e978ea8a28fd7a68c5ce0ec4b6555e033a5edc"
+            }
+          }
+        }
+      ],
+      "runs": [
+        {
+          "receipt": "article/run-1.receipt.json",
+          "timestamp_utc": "2026-11-28T16:04:31Z",
+          "pdf_sha256": "87eb7f8d9e7b6b91768b1f7c33e96a81488f13c9779910fb2f96619f9d683f05"
+        },
+        {
+          "receipt": "article/run-2.receipt.json",
+          "timestamp_utc": "2026-11-28T16:04:45Z",
+          "pdf_sha256": "87eb7f8d9e7b6b91768b1f7c33e96a81488f13c9779910fb2f96619f9d683f05"
+        }
+      ]
+    },
+    "slides": {
+      "pdf": "slides/slides.pdf",
+      "pdf_sha256": "95c189f1f5320f38778f51276d8b4d23afef5c601877f5cb5f54a135a3718eae",
+      "media_box_pt": [
+        453.543,
+        255.118
+      ],
+      "page_count": 2,
+      "pages": [
+        {
+          "page": 1,
+          "dimensions_px": [
+            1500,
+            844
+          ],
+          "images": {
+            "color": {
+              "path": "slides/page-1-color.png",
+              "sha256": "b7393e4553886bd06c316c18ff44bfbd1dda63b36a33466545c06ada85f20fe9"
+            },
+            "gray": {
+              "path": "slides/page-1-gray.png",
+              "sha256": "3185dfd959beee926eb8a509ddd3766e9d41b75ca3b381c8f3075f37ea8bf59c"
+            }
+          }
+        },
+        {
+          "page": 2,
+          "dimensions_px": [
+            1500,
+            844
+          ],
+          "images": {
+            "color": {
+              "path": "slides/page-2-color.png",
+              "sha256": "b58f53f8df2ab543df4ae27d5e28ed91fdcc044d69ecfb80b6818c35605057a7"
+            },
+            "gray": {
+              "path": "slides/page-2-gray.png",
+              "sha256": "ee87a0ecc966ea153eb04f84c503b24d1554a4d7a8bc8e18dca137c6d0bd013c"
+            }
+          }
+        }
+      ],
+      "runs": [
+        {
+          "receipt": "slides/run-1.receipt.json",
+          "timestamp_utc": "2026-11-28T16:04:31Z",
+          "pdf_sha256": "95c189f1f5320f38778f51276d8b4d23afef5c601877f5cb5f54a135a3718eae"
+        },
+        {
+          "receipt": "slides/run-2.receipt.json",
+          "timestamp_utc": "2026-11-28T16:04:45Z",
+          "pdf_sha256": "95c189f1f5320f38778f51276d8b4d23afef5c601877f5cb5f54a135a3718eae"
+        }
+      ]
+    },
+    "handout": {
+      "pdf": "handout/handout.pdf",
+      "pdf_sha256": "645d88f0fdb5fc33320cd0b15e9dc685820d625c27a017e70c3fa6ec11c5d674",
+      "media_box_pt": [
+        453.543,
+        255.118
+      ],
+      "page_count": 1,
+      "pages": [
+        {
+          "page": 1,
+          "dimensions_px": [
+            1500,
+            844
+          ],
+          "images": {
+            "color": {
+              "path": "handout/page-1-color.png",
+              "sha256": "1bc70f986ebd82361d8594058af56fcd295f7642a767427c413948dfdab4b98c"
+            },
+            "gray": {
+              "path": "handout/page-1-gray.png",
+              "sha256": "91f43cf292f24a12e7e9bb582558f70e3ddfbc03784cf1fab81525fb0cce8160"
+            }
+          }
+        }
+      ],
+      "runs": [
+        {
+          "receipt": "handout/run-1.receipt.json",
+          "timestamp_utc": "2026-11-28T16:04:31Z",
+          "pdf_sha256": "645d88f0fdb5fc33320cd0b15e9dc685820d625c27a017e70c3fa6ec11c5d674"
+        },
+        {
+          "receipt": "handout/run-2.receipt.json",
+          "timestamp_utc": "2026-11-28T16:04:45Z",
+          "pdf_sha256": "645d88f0fdb5fc33320cd0b15e9dc685820d625c27a017e70c3fa6ec11c5d674"
+        }
+      ]
+    }
+  },
+  "exported_artifacts": {
+    "article/article.pdf": "87eb7f8d9e7b6b91768b1f7c33e96a81488f13c9779910fb2f96619f9d683f05",
+    "article/page-1-color.png": "81966da4447f51c062474b526375aa6f1738baffc9b0a8bcaf84f2d71ea977e4",
+    "article/page-1-gray.png": "a83efc305c86676ae906761861e978ea8a28fd7a68c5ce0ec4b6555e033a5edc",
+    "article/run-1.check.json": "986dcea34aa034dfc9bc0bf710805567483176aa26fe61e5b934c49daa102f9c",
+    "article/run-1.console.log": "9874de7371977936d3e7e87d419b384a969b1577a2f77ef86bfeb1c37eb1a621",
+    "article/run-1.receipt.json": "9befb41bce9e337295aafc2ad27e265ffd1f481f14fb6972914b34f175da79ab",
+    "article/run-1.tex.log": "125da0d96098e72cbca87d6a5a34ec863920db09acb3012455b755729178a802",
+    "article/run-2.check.json": "986dcea34aa034dfc9bc0bf710805567483176aa26fe61e5b934c49daa102f9c",
+    "article/run-2.console.log": "9874de7371977936d3e7e87d419b384a969b1577a2f77ef86bfeb1c37eb1a621",
+    "article/run-2.receipt.json": "5d65ec90a1948dd832c3e4ffae9287c8e82edf939610dfe5acd676f643e319ec",
+    "article/run-2.tex.log": "2827d90c9d8bcbd33f3cc82ceedf9a09c1984e162ae7c33dd0558c7fa56aa636",
+    "denied.log": "dd3fb2ae56be00e8805b357dd42849743a00e0293929ee28cf91dcbd67383606",
+    "handout/handout.pdf": "645d88f0fdb5fc33320cd0b15e9dc685820d625c27a017e70c3fa6ec11c5d674",
+    "handout/page-1-color.png": "1bc70f986ebd82361d8594058af56fcd295f7642a767427c413948dfdab4b98c",
+    "handout/page-1-gray.png": "91f43cf292f24a12e7e9bb582558f70e3ddfbc03784cf1fab81525fb0cce8160",
+    "handout/run-1.check.json": "986dcea34aa034dfc9bc0bf710805567483176aa26fe61e5b934c49daa102f9c",
+    "handout/run-1.console.log": "c373796beacc2e408d6986f6aeaf061f02be0e7a330ade33ee5363581040fd53",
+    "handout/run-1.receipt.json": "aa7df51c38a4b8b984b1d0ea0d6bad77a05f829d6c1b7ebdf8b18120102c3d29",
+    "handout/run-1.tex.log": "452fcaaaf6353d6159807c1a4401544d5f357f2fee2b2fb671e465316d74c05b",
+    "handout/run-2.check.json": "986dcea34aa034dfc9bc0bf710805567483176aa26fe61e5b934c49daa102f9c",
+    "handout/run-2.console.log": "c373796beacc2e408d6986f6aeaf061f02be0e7a330ade33ee5363581040fd53",
+    "handout/run-2.receipt.json": "df83c41661c58c5066151a27a5ee9a4c7d51a38796c23aef926eb6791249cc09",
+    "handout/run-2.tex.log": "fb1894ebb24b0ba711b461328d3cb80ab43e3a6a9cd10f1abcbd26cb1bb2165c",
+    "network-status.txt": "bcb805a8f1596b7f654c8545f43ee1c2429a68fa00518d38316c333bcb8f8569",
+    "pixel-comparison.txt": "141f47cd3af751f3e49de6fcb789b41a4162c40aa1142a2f1787e6256db6a091",
+    "run-1.preflight.json": "50bef9a2fea5e06992606bab3cc9a2610d5dda73820ac962b3536ab3da355fad",
+    "run-2.preflight.json": "ef45c2057d1444f19af54a26d3cb4d1d0691e7c9531de790d89c8585f206fa1a",
+    "slides/page-1-color.png": "b7393e4553886bd06c316c18ff44bfbd1dda63b36a33466545c06ada85f20fe9",
+    "slides/page-1-gray.png": "3185dfd959beee926eb8a509ddd3766e9d41b75ca3b381c8f3075f37ea8bf59c",
+    "slides/page-2-color.png": "b58f53f8df2ab543df4ae27d5e28ed91fdcc044d69ecfb80b6818c35605057a7",
+    "slides/page-2-gray.png": "ee87a0ecc966ea153eb04f84c503b24d1554a4d7a8bc8e18dca137c6d0bd013c",
+    "slides/run-1.check.json": "986dcea34aa034dfc9bc0bf710805567483176aa26fe61e5b934c49daa102f9c",
+    "slides/run-1.console.log": "85c2c196519f7f6f1c52e8c039339ab11fefd71ae83eb5e715689f18e1c9228b",
+    "slides/run-1.receipt.json": "216e675cf3eab5a08d5dc9e0c4f7ca07836ab05da1f83f22c9ce3004b9f7a201",
+    "slides/run-1.tex.log": "2075fabc775263280996fdfaea62b398f969881e7b8fae3db648fb00d2b0e38c",
+    "slides/run-2.check.json": "986dcea34aa034dfc9bc0bf710805567483176aa26fe61e5b934c49daa102f9c",
+    "slides/run-2.console.log": "85c2c196519f7f6f1c52e8c039339ab11fefd71ae83eb5e715689f18e1c9228b",
+    "slides/run-2.receipt.json": "2f20dc62bb12ba6ffaaeff2c1d4fd368f9aee7f047aaf10096277adf21f09e69",
+    "slides/run-2.tex.log": "0792fa00605c72fea9c569cd4913c1d815ae342c37da1a5b3bbef95d26446d45",
+    "slides/slides.pdf": "95c189f1f5320f38778f51276d8b4d23afef5c601877f5cb5f54a135a3718eae"
+  }
+}
