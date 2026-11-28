@@ -1,0 +1,27 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{neruda-preview-article}[2026/11/28 v0.1 DRAGGON article preview]
+\RequirePackage{neruda,neruda-palette}
+\RequirePackage[a4paper,margin=28mm]{geometry}
+\RequirePackage{microtype}
+\RequirePackage[colorlinks,linkcolor=DRAGGONDeepViolet,urlcolor=DRAGGONDeepViolet]{hyperref}
+
+\AtBeginDocument{\pagecolor{DRAGGONPaper}\color{DRAGGONInk}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.55em}
+\renewcommand{\section}{\@startsection{section}{1}{0pt}%
+  {-2.5ex plus -.8ex minus -.2ex}{.8ex plus .2ex}%
+  {\normalfont\sffamily\large\bfseries\color{DRAGGONInk}}}
+\renewcommand{\maketitle}{%
+  {\sffamily
+    {\small\bfseries\color{DRAGGONMuted}\nerudalab\par}%
+    \vspace{.75em}%
+    {\LARGE\bfseries\@title\par}%
+    \vspace{.5em}%
+    \ifx\@author\@empty\else{\small\@author\par}\fi
+    \ifx\@date\@empty\else{\small\@date\par}\fi
+  }%
+  \vspace{.55em}%
+  {\color{DRAGGONViolet}\hrule height .8pt}%
+  \vspace{.65em}%
+}
+\endinput

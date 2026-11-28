@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=12mm,y=8mm]
+  \draw[DRAGGONInk] (0,4.2) -- (0,0) -- (6.2,0);
+  \foreach \t in {0,2,4,6}
+    \draw[DRAGGONInk] (\t,0) -- ++(0,-.10) node[below] {\small \t};
+  \foreach \v in {0,2,4}
+    \draw[DRAGGONInk] (0,\v) -- ++(-.06,0) node[left] {\small \v};
+  \node[below] at (3,-.55) {\small Time (s)};
+  \node[rotate=90,above] at (-.48,2) {\small Voltage (V)};
+  \draw[DRAGGONMuted,dashed] (0,1.47152) -- (2,1.47152) -- (2,0);
+  \draw[DRAGGONDeepViolet,line width=1.2pt]
+    plot[domain=0:6,samples=49] (\x,{4*exp(-\x/2)});
+  \fill[DRAGGONDeepViolet] (2,1.47152) circle[radius=1.6pt];
+\end{tikzpicture}

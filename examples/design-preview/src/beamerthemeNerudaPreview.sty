@@ -1,0 +1,97 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemeNerudaPreview}[2026/11/28 v0.1 DRAGGON Beamer preview]
+\RequirePackage{neruda,neruda-palette}
+
+% The margin and structural rule adapt visual ideas from LaTexProjects
+% tex/beamerthemeDRAGGON.sty (MIT). See tex/LICENSE.LaTexProjects.
+\newlength{\nerudapreviewmargin}
+\setlength{\nerudapreviewmargin}{8mm}
+\setbeamersize{text margin left=\nerudapreviewmargin,text margin right=\nerudapreviewmargin}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{items}[circle]
+
+\colorlet{neruda preview canvas}{DRAGGONPaper}
+\mode<handout>{\colorlet{neruda preview canvas}{white}}
+\setbeamercolor{background canvas}{bg=neruda preview canvas}
+\setbeamercolor{normal text}{fg=DRAGGONInk,bg=neruda preview canvas}
+\setbeamercolor{structure}{fg=DRAGGONBullet}
+\setbeamercolor{frametitle}{fg=DRAGGONInk}
+\setbeamercolor{footline}{fg=DRAGGONMuted,bg=neruda preview canvas}
+\setbeamercolor{block title}{fg=white,bg=DRAGGONDeepViolet}
+\setbeamercolor{block body}{fg=DRAGGONInk,bg=DRAGGONViolet!9!white}
+\setbeamercolor{block title alerted}{fg=DRAGGONInk,bg=DRAGGONGreen}
+\setbeamercolor{block body alerted}{fg=DRAGGONInk,bg=DRAGGONGreen!10!white}
+\setbeamercolor{block title example}{fg=DRAGGONInk,bg=DRAGGONOrange}
+\setbeamercolor{block body example}{fg=DRAGGONInk,bg=DRAGGONOrange!9!white}
+\mode<handout>{%
+  \setbeamercolor{block body}{bg=white}
+  \setbeamercolor{block body alerted}{bg=white}
+  \setbeamercolor{block body example}{bg=white}
+}
+
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{title}{size=\huge,series=\bfseries}
+\setbeamerfont{subtitle}{size=\large,series=\mdseries}
+\setbeamerfont{footline}{size=\scriptsize}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\newcommand{\nerudapreviewblockbegin}[2]{%
+  \par\vskip\medskipamount
+  \setbeamercolor{local structure}{fg=#2}%
+  \begin{beamercolorbox}[sep=1.3mm]{block title#1}
+    \usebeamerfont{block title}\strut\insertblocktitle
+  \end{beamercolorbox}%
+  \nointerlineskip
+  \begin{beamercolorbox}[sep=1.3mm,vmode]{block body#1}%
+}
+\newcommand{\nerudapreviewblockend}{\end{beamercolorbox}}
+\setbeamertemplate{block begin}{\nerudapreviewblockbegin{}{DRAGGONBullet}}
+\setbeamertemplate{block alerted begin}{\nerudapreviewblockbegin{ alerted}{DRAGGONDeepViolet}}
+\setbeamertemplate{block example begin}{\nerudapreviewblockbegin{ example}{DRAGGONInk}}
+\setbeamertemplate{block end}{\nerudapreviewblockend}
+\setbeamertemplate{block alerted end}{\nerudapreviewblockend}
+\setbeamertemplate{block example end}{\nerudapreviewblockend}
+
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,leftskip=\nerudapreviewmargin,rightskip=\nerudapreviewmargin]{frametitle}
+    \vskip2.6mm
+    \raggedright\leftskip=\nerudapreviewmargin\advance\rightskip by \nerudapreviewmargin\relax
+    \usebeamerfont{frametitle}\insertframetitle\par
+    \vskip2.3mm
+  \end{beamercolorbox}%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=.8pt,dp=0pt]{background canvas}
+    \hbox{{\color{DRAGGONViolet}\rule{\dimexpr\paperwidth-\nerudapreviewmargin\relax}{.8pt}}%
+          {\color{DRAGGONGreen}\rule{\nerudapreviewmargin}{.8pt}}}%
+  \end{beamercolorbox}%
+}
+
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=3ex,dp=1.4ex,leftskip=\nerudapreviewmargin,rightskip=\nerudapreviewmargin]{footline}
+    \usebeamerfont{footline}\insertshorttitle\hfill\nerudalab\hfill
+    \insertframenumber\,/\,\inserttotalframenumber
+  \end{beamercolorbox}%
+}
+
+\setbeamertemplate{title page}{%
+  {\small\bfseries\nerudalab\par}%
+  \vskip5mm
+  {\usebeamerfont{title}\raggedright\inserttitle\par}%
+  \ifx\insertsubtitle\@empty\else
+    \vskip2.5mm{\usebeamerfont{subtitle}\insertsubtitle\par}%
+  \fi
+  \vskip5mm
+  \hbox{{\color{DRAGGONViolet}\rule{19mm}{1pt}}%
+        {\color{DRAGGONGreen}\rule{6mm}{1pt}}}%
+}
+
+\newcommand{\nerudatitleframe}{%
+  \begingroup
+  \setbeamercolor{background canvas}{bg=DRAGGONDeepViolet}%
+  \setbeamercolor{title page}{fg=white}%
+  \begin{frame}[plain,noframenumbering]
+    \titlepage
+  \end{frame}
+  \endgroup
+}
+\endinput

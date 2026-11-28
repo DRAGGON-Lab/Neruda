@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+\usepackage{neruda-preview-article}
+\usepackage{tikz}
+
+\title{How quickly does an ideal capacitor discharge?}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+  A resistor provides a path for charge to leave a capacitor after the
+  source is disconnected. An ideal circuit predicts that the voltage
+  falls by the same fraction over every equal time interval. We use this
+  model to explain the circuit's time constant and identify a reference
+  trajectory for checking numerical solutions.
+\end{abstract}
+
+\section{The model}
+
+Consider a capacitor initially charged to \nerudaquantity{4}{\volt}.
+At time zero, the source is disconnected and the capacitor discharges
+through a \nerudaquantity{2}{\kilo\ohm} resistor. For a capacitance of
+\nerudaquantity{1}{\milli\farad}, the resulting time constant is
+\nerudaquantity{2}{\second}.
+The \href{https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits}{OpenStax derivation of RC discharge}
+gives the following voltage trajectory under ideal circuit assumptions.
+
+\begin{equation}
+  V(t)=V_0\exp(-t/\tau).
+  \label{eq:discharge}
+\end{equation}
+\begin{description}
+  \item[\(V\)] Voltage across the capacitor, in volts.
+  \item[\(t\)] Time since the discharge began, in seconds, with \(t\geq0\).
+  \item[\(V_0\)] Capacitor voltage at \(t=0\), here \nerudaquantity{4}{\volt}.
+  \item[\(\exp\)] Natural exponential of the dimensionless argument \(-t/\tau\).
+  \item[\(\tau\)] Positive time constant, the product of the resistance
+    and capacitance, here \nerudaquantity{2}{\second}.
+\end{description}
+
+\section{What the time constant tells us}
+
+After one time constant, Equation~\eqref{eq:discharge} predicts about
+\nerudaquantity{1.47}{\volt}, or 37 percent of the initial voltage (Figure~\ref{fig:trajectory}).
+The voltage approaches zero as the discharge continues.
+This is an ideal-model prediction. A physical comparison would require
+measuring the component values and accounting for the measurement circuit.
+
+\begin{figure}[htbp]
+  \centering
+  \color{DRAGGONInk}
+  \input{trajectory-preview}
+  \caption{Ideal capacitor voltage after the source is disconnected.
+    The solid curve gives the analytic prediction. Dashed guides and
+    a filled marker show the voltage at one time constant.}
+  \label{fig:trajectory}
+\end{figure}
+
+\end{document}

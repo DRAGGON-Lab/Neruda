@@ -20,7 +20,8 @@ The maintainer's native-first decision amends the Neruda portion of Implementati
 | [N1.2a](https://github.com/DRAGGON-Lab/Neruda/issues/2) | After N1.1, independently review and accept exact native Apple Silicon compatibility. |
 | [N1.3](https://github.com/DRAGGON-Lab/Neruda/issues/5) | After N1.2a acceptance, clear sources and branding and deliver safe standalone scaffolding and shared styles in a separate PR. |
 | [N1.4](https://github.com/DRAGGON-Lab/Neruda/issues/6) | After N1.3, implement native build/check and artifact provenance using the accepted N1.2a contract. |
-| [N1.5](https://github.com/DRAGGON-Lab/Neruda/issues/7) | After N1.4, validate a clean standalone candidate, all rendered pages, upgrade/rollback and exact maintainer release approval for the declared platform scope. |
+| [N1.3b](https://github.com/DRAGGON-Lab/Neruda/issues/16) | After N1.4 acceptance, review the [design and native previews](n1-3b-design.md) with the PI, then integrate the approved design and scientific showcases into the standalone starters. |
+| [N1.5](https://github.com/DRAGGON-Lab/Neruda/issues/7) | After N1.4 and N1.3b acceptance, validate a clean standalone candidate, all rendered pages, upgrade/rollback and exact maintainer release approval for the declared platform scope. |
 | [N1.2b](https://github.com/DRAGGON-Lab/Neruda/issues/12) | Deferred. Required for declaring cross-platform support and completing the cross-platform release gate. |
 
 N2.1 depends on N1.1 and ANDES A3.1. It defines a versioned evidence contract without runtime coupling. N2.3 retains its N1.5 dependency. Each task needs its own acceptance and authority.
