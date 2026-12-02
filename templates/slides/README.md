@@ -1,8 +1,12 @@
 # Neruda presentation starter
 
-Edit `src/metadata.tex`, the files in `src/frames/`, and
-`src/bib/references.bib`. The presentation and white-background handout share
-the frame sources and bibliography. The handout combines the overlay steps.
+The talk and white handout share a synthetic capacitor-discharge example.
+Edit `src/metadata.tex`, the files in `src/frames/` and
+`src/bib/references.bib`. The handout combines the overlay steps. Set both
+slide margins with `\usetheme[margin=10mm]{Neruda}` in `src/presentation.tex`.
+
+See the [writing guide](docs/writing-guide.md), [notation catalogue](docs/notation.md)
+and [review instructions](docs/review.md).
 
 ## Build on the provisioned Apple Silicon Mac
 
@@ -24,26 +28,38 @@ provisioned release root. If it reports a missing or mismatched Biber, set
 For a hash mismatch, compare the selected paths with your lab's provisioning
 record and ask the maintainer to verify the installation before rebuilding.
 
-Continue after preflight reports `integrity_verified`.
+Continue after preflight reports `integrity_verified`. Generate the
+vector plot from the versioned circuit parameters. The command returns the
+project-relative path of its figure receipt.
 
 ```sh
-slides=$(python3 scripts/latex.py build --project . --entry src/main.tex --lock tools/texlive-lock.json) &&
+figure=$(python3 figures/source/build.py)
+```
+
+```sh
+slides=$(python3 scripts/latex.py build --project . --entry src/main.tex --lock tools/texlive-lock.json \
+  --figure-receipt "$figure") &&
 python3 scripts/latex.py check --project . --entry src/main.tex --lock tools/texlive-lock.json \
   --output "$(dirname "${slides#Build receipt: }")"
 
-handout=$(python3 scripts/latex.py build --project . --entry src/handout.tex --lock tools/texlive-lock.json) &&
+handout=$(python3 scripts/latex.py build --project . --entry src/handout.tex --lock tools/texlive-lock.json \
+  --figure-receipt "$figure") &&
 python3 scripts/latex.py check --project . --entry src/handout.tex --lock tools/texlive-lock.json \
   --output "$(dirname "${handout#Build receipt: }")"
 ```
 
-Each run directory under `build/` contains its PDF (`main.pdf` or
-`handout.pdf`), TeX and Biber logs, and `receipt.json`. Read the logs and
-inspect every page of both versions. Confirm that each handout page retains
-the intended overlay content. The driver uses isolated build caches and
-disables shell escape. A Neruda checkout and AI runtime are optional.
+Regenerate the figure after changing the generator or its parameters in
+`figures/source/`. To remove the example, replace the example sections or
+frames, remove the input of the generated TeX and omit the figure receipt
+argument.
 
-The original starter and styles are distributed under [MIT](LICENSE).
+Each run directory under `build/` contains its PDF, TeX and Biber logs,
+and `receipt.json`. The output check verifies the retained artifacts
+against the receipt. Read the logs and inspect every PDF page. The driver
+uses isolated build caches and disables shell escape.
 
+Original material uses the [Neruda MIT license](LICENSE). The adopted
+palette and theme treatments carry the [LaTexProjects MIT notice](LICENSE.LaTexProjects).
 
 `scaffold-origin.json` records the initial template and infrastructure bytes.
 Keep it as a record of the initial scaffold when editing sources.

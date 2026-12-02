@@ -1,8 +1,11 @@
 # Neruda article starter
 
-Edit `src/metadata.tex`, the files in `src/sections/`, and
-`src/bib/references.bib`. The starter demonstrates mathematical notation with
-a synthetic worked example. Project-owned styles are alongside `src/main.tex`.
+The modular article compares analytic and numerical predictions for an
+idealised capacitor discharge. Edit `src/metadata.tex`, the files in
+`src/sections/` and `src/bib/references.bib`.
+
+See the [writing guide](docs/writing-guide.md), [notation catalogue](docs/notation.md)
+and [review instructions](docs/review.md).
 
 ## Build on the provisioned Apple Silicon Mac
 
@@ -24,33 +27,33 @@ provisioned release root. If it reports a missing or mismatched Biber, set
 For a hash mismatch, compare the selected paths with your lab's provisioning
 record and ask the maintainer to verify the installation before rebuilding.
 
-Continue after preflight reports `integrity_verified`. Generate the synthetic
-coordinate-scaling PNG explicitly. Its receipt records the Python runtime
-and SHA-256 hashes of the generator, data and output.
+Continue after preflight reports `integrity_verified`. Generate the
+vector plot from the versioned circuit parameters. The command returns the
+project-relative path of its figure receipt.
 
 ```sh
-python3 figures/source/build.py
+figure=$(python3 figures/source/build.py)
 ```
 
 ```sh
 receipt=$(python3 scripts/latex.py build --project . --entry src/main.tex --lock tools/texlive-lock.json \
-  --figure-receipt src/figures/generated/coordinate-scaling.receipt.json) &&
+  --figure-receipt "$figure") &&
 python3 scripts/latex.py check --project . --entry src/main.tex --lock tools/texlive-lock.json \
   --output "$(dirname "${receipt#Build receipt: }")"
 ```
 
-Regenerate the figure after changing the generator or its synthetic inputs
-in `figures/source/`. When removing the example figure, remove its
-`\includegraphics` call and its corresponding figure receipt argument.
+Regenerate the figure after changing the generator or its parameters in
+`figures/source/`. To remove the example, replace the example sections or
+frames, remove the input of the generated TeX and omit the figure receipt
+argument.
 
-The run directory under `build/` contains `main.pdf`, the TeX and Biber logs,
-and `receipt.json`. The output check verifies the retained artifacts against
-the receipt. Read the logs and inspect every PDF page. The driver uses
-isolated build caches and disables shell escape. A Neruda checkout and AI
-runtime are optional.
+Each run directory under `build/` contains its PDF, TeX and Biber logs,
+and `receipt.json`. The output check verifies the retained artifacts
+against the receipt. Read the logs and inspect every PDF page. The driver
+uses isolated build caches and disables shell escape.
 
-The original starter and styles are distributed under [MIT](LICENSE).
-
+Original material uses the [Neruda MIT license](LICENSE). The adopted
+palette and theme treatments carry the [LaTexProjects MIT notice](LICENSE.LaTexProjects).
 
 `scaffold-origin.json` records the initial template and infrastructure bytes.
 Keep it as a record of the initial scaffold when editing sources.
