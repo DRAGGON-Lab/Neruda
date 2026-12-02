@@ -11,18 +11,18 @@ predictions is \nerudaquantity{\nerudaRCMaxError}{\volt} at
 \nerudaquantity{\nerudaRCErrorTime}{\second}
 (Figure~\ref{fig:discharge} and Table~\ref{tab:discharge-samples}).
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
-  \nerudaRCplot
-  \caption{Synthetic capacitor voltage after disconnection. The solid
-    curve is the analytic prediction. Open markers give the forward Euler
-    prediction on the time grid. Dashed lines connect successive markers
-    to guide the eye.}
+  \nerudaRCplot[\nerudaRCgap]
+  \caption{Synthetic discharge. The solid curve gives the analytic
+    solution and the dashed line connects the Euler samples. The bracket
+    marks the largest voltage gap on the grid.}
   \label{fig:discharge}
 \end{figure}
 
-\begin{table}[htbp]
+\begin{table}[!ht]
   \centering
+  \setlength{\belowcaptionskip}{5pt}
   \caption{Selected grid samples from the synthetic discharge. The gap is
     the absolute voltage difference before rounding.}
   \label{tab:discharge-samples}

@@ -97,3 +97,13 @@ PI approval applies to the exact PDF and rendered-page identities in the
 [four-page review record](evidence/n1-3b-design/README.md). The integration
 PR carries the approved treatment into new scaffolds, adds the title and divider options. The showcase validation covers the
 worked example and notation catalogue. Existing project snapshots own their bundled sources.
+
+## Authoring refinement for review
+
+The presentation cover adapts the legacy LaTexProjects edge accents with
+violet and green on the left and a narrow orange edge on the right. The
+accents fit inside the configured slide margins. The white handout and
+the divider use the short horizontal rule from the approved preview. In
+the comparison, the second overlay reveals a bracket at the largest gap
+along with its numerical value. The article marks the same sample.
+[Reference provenance](n1-3b-design-provenance.md)

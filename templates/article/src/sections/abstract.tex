@@ -1,10 +1,11 @@
 \begin{abstract}
-A resistor gives charge a path to leave a capacitor when the power source
-is disconnected. The ideal circuit predicts that the voltage falls by
-the same fraction over equal time intervals. We compare the analytic
-prediction with a forward Euler approximation on the same time grid.
-For the chosen synthetic case, the voltage falls to about 37 percent of
-its initial value after one time constant. The numerical approximation
-falls faster. The analytic trajectory provides a reference for checking
-the time-stepping method.
+A capacitor loses voltage when it discharges through a resistor.
+We compared the ideal analytic prediction with a forward Euler
+approximation on a shared synthetic grid. With a
+\nerudaquantity{\nerudaRCStep}{\second} step and a time constant of
+\nerudaquantity{\nerudaRCTau}{\second}, the largest absolute gap on the
+grid was \nerudaquantity{\nerudaRCMaxError}{\volt} at
+\nerudaquantity{\nerudaRCErrorTime}{\second}, where Euler predicted a
+lower voltage. The analytic solution provides a benchmark for the
+chosen time step under the ideal circuit assumptions.
 \end{abstract}

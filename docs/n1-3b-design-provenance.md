@@ -28,3 +28,16 @@ rows share the existing synthetic model and are recorded together by the
 figure receipt. The [writing guide](../templates/common/docs/writing-guide.md)
 uses an original abstract based on that example and links the publisher
 guidance used as editorial references.
+
+The authoring refinements use the LaTexProjects cover as a visual reference
+for the violet and green left accents and the narrow orange right accent.
+The screen cover draws them with native TeX rules. The 16:9 white handout
+keeps its short horizontal rule. The same `beamerthemeDRAGGON.sty`
+digest shown above was verified at the supplied local checkout
+`2170ec3fd83026934ea9be414040567e71fdabee`.
+
+The capacitor article's mental model and explicit prediction check follow
+the structure described in the [LaTexProjects authoring guide](https://github.com/Gonza10V/LaTexProjects/blob/906a18074080635271b87cb29a063498ea75b3b0/docs/authoring-guide.md),
+SHA-256 `a827a1b2716b6c5f653f1662df5863341271d3777416f08aecc48c6a13c3cf06`.
+The wording, equations and worked RC comparison in the article are Neruda
+material.

@@ -38,7 +38,11 @@ scope in their own words. [Scientific writing 101](https://www.nature.com/articl
 - Use the introduction to identify the question, scope and established basis.
 - Explain the mathematical model before asking readers to interpret its
   output. Follow each display with a vertical list of symbols in reading order.
-  State units, domains and assumptions next to the equation.
+  State units, domains and assumptions next to the equation. Describe
+  what a change in an input does to the output. Give the reader a value
+  or limiting case they can check. In the capacitor example, increasing
+  the resistance stretches the decay over time, and both predictions
+  must give the specified voltage at the start.
 - Organize the results around the question. Report conditions, comparisons,
   denominators and uncertainty where applicable. Mark simulated or theoretical
   quantities as such in the text, captions and slides.
