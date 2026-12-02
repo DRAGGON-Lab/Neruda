@@ -6,12 +6,15 @@
 \input{figures/generated/rc-discharge}
 \setbeamertemplate{caption}[numbered]
 \input{metadata}
+\AtBeginSection[]{\nerudasectionframe}
 
 \begin{document}
 \nerudatitleframe
+
 \section{From circuit to prediction}
-\nerudasectionframe
 \input{frames/model}
+
+\section{Comparing the predictions}
 \input{frames/comparison}
 \input{frames/interpretation}
 \input{frames/documentation}

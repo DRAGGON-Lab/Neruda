@@ -8,6 +8,17 @@ slide margins with `\usetheme[margin=10mm]{Neruda}` in `src/presentation.tex`.
 See the [writing guide](docs/writing-guide.md), [notation catalogue](docs/notation.md)
 and [review instructions](docs/review.md).
 
+## Section dividers
+
+Start each main section with `\section{Section title}` in `src/presentation.tex`.
+The starter adds a divider with that title and the theme’s violet and green
+rule. Dividers are unnumbered and use a white background in the handout.
+
+To enable the same dividers in an existing deck that uses the Neruda theme,
+add this line to its preamble.
+
+    \AtBeginSection[]{\nerudasectionframe}
+
 ## Build on the provisioned Apple Silicon Mac
 
 Use Python 3.9 or later. From this project's root, set both dependency paths
