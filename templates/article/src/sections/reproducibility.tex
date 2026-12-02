@@ -1,18 +1,25 @@
-\section{Synthetic check}
-With input components of \nerudaquantity{2}{\centi\metre} and
-\nerudaquantity{3}{\centi\metre}, Equation~\ref{eq:scaling}
-gives output components of \nerudaquantity{4}{\centi\metre}
-and \nerudaquantity{3}{\centi\metre}. The first component is multiplied
-by two and the second by one. Figure~\ref{fig:coordinate-scaling} is generated
-from these synthetic inputs.
+\section{Reproducibility methods}
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=.34\linewidth]{figures/generated/coordinate-scaling.png}
-  \caption{Synthetic coordinate scaling. Each grid square is \(1\times1\) cm.
-    The open marker is the input and the filled marker is the output.}
-  \label{fig:coordinate-scaling}
-\end{figure}
+Forward Euler uses the current model slope from Equation~\eqref{eq:law}
+to advance one step.
+\begin{samepage}
+\begin{equation}
+  U_{n+1}=U_n(1-h/\tau), \qquad U_0=V_0 .
+  \label{eq:euler}
+\end{equation}
+\begin{description}
+  \setlength{\itemsep}{0pt}
+  \item[\(U\)] Forward Euler voltage, in volts.
+  \item[\(n\)] Zero-based index of the current step. The subscript \(n+1\) denotes the next step.
+  \item[\(h\)] Fixed time step, in seconds, with \(0<h<\tau\).
+  \item[\(\tau\)] Positive time constant, in seconds.
+  \item[\(V_0\)] Initial capacitor voltage, in volts.
+\end{description}
+\end{samepage}
 
-The LaTeX Project's documentation \cite{latex-core-documentation} links to
-the typesetting and mathematical notation guides.
+The generator reads the versioned input
+\path{figures/source/rc-discharge.json} and computes both predictions
+from zero to \nerudaquantity{\nerudaRCEnd}{\second}. It samples both
+methods at multiples of \nerudaquantity{\nerudaRCStep}{\second} for the
+reported difference and uses a finer grid to draw the analytic curve.
+The figure receipt records the input, generator and figure hashes.

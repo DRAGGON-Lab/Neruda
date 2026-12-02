@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "resistance_ohm": "2000",
+  "capacitance_farad": "0.001",
+  "initial_voltage_volt": "4",
+  "step_seconds": "0.5",
+  "end_seconds": "6"
+}

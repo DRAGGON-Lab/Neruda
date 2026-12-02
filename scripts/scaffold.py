@@ -25,17 +25,23 @@ COMMON = {
     "src/neruda-palette.sty": "tex/neruda-palette.sty",
     "LICENSE.LaTexProjects": "tex/LICENSE.LaTexProjects",
     "src/bib/references.bib": "templates/common/src/bib/references.bib",
+    "docs/writing-guide.md": "templates/common/docs/writing-guide.md",
+    "docs/notation.md": "templates/common/docs/notation.md",
+    "docs/review.md": "templates/common/docs/review.md",
+    "figures/source/build.py": "templates/common/figures/source/build.py",
+    "figures/source/rc-discharge.json": "templates/common/figures/source/rc-discharge.json",
 }
 PROFILES = {
     "article": (
         "README.md",
-        "figures/source/build.py",
-        "figures/source/scaling.json",
         "src/main.tex",
         "src/metadata.tex",
+        "src/sections/abstract.tex",
         "src/sections/introduction.tex",
         "src/sections/mathematical-concepts.tex",
+        "src/sections/results.tex",
         "src/sections/reproducibility.tex",
+        "src/sections/discussion.tex",
     ),
     "slides": (
         "README.md",
@@ -43,8 +49,9 @@ PROFILES = {
         "src/handout.tex",
         "src/presentation.tex",
         "src/metadata.tex",
-        "src/frames/mapping.tex",
-        "src/frames/check.tex",
+        "src/frames/model.tex",
+        "src/frames/comparison.tex",
+        "src/frames/interpretation.tex",
         "src/frames/documentation.tex",
     ),
 }
