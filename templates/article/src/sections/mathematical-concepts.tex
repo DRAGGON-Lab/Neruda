@@ -1,8 +1,19 @@
 \section{Mathematical model}
 
 Disconnect the source at time zero and assume constant positive
-resistance and capacitance with no other current paths. The voltage
-satisfies the first-order discharge law
+resistance and capacitance with no other current paths
+(Figure~\ref{fig:discharge-loop}).
+
+\begin{figure}[htbp]
+  \centering
+  \nerudaRCschematic
+  \caption{Schematic of the ideal discharge loop after source disconnection.
+    \(R\) is the resistor and \(C\) the capacitor. The signs give the
+    reference polarity for the capacitor voltage \(V(t)\) at elapsed time \(t\).}
+  \label{fig:discharge-loop}
+\end{figure}
+
+The voltage satisfies the first-order discharge law.
 \begin{samepage}
 \begin{equation}
   \frac{\nerudadifferential V}{\nerudadifferential t}=-\frac{V}{RC},
@@ -20,22 +31,30 @@ satisfies the first-order discharge law
 \end{description}
 \end{samepage}
 
-The analytic solution predicts exponential decay. Larger resistance or
-capacitance increases the time required to reach the same fraction of the
-initial voltage.
+For a positive initial voltage, separate variables and integrate the
+fractional rate of change from zero to the elapsed time. The solution
+shows how resistance and capacitance set the decay time.
 \begin{samepage}
 \begin{equation}
-  V(t)=V_0\exp(-t/\tau), \qquad \tau=RC .
+  \begin{aligned}
+    \ln\!\left(\frac{V(t)}{V_0}\right)
+      &= \int_0^t -\frac{1}{RC}\,\nerudadifferential s,\\
+    V(t) &= V_0\exp(-t/\tau), \qquad \tau=RC .
+  \end{aligned}
   \label{eq:discharge}
 \end{equation}
 \begin{description}
   \setlength{\itemsep}{0pt}
+  \item[\(\ln\)] Natural logarithm of the dimensionless voltage ratio.
   \item[\(V\)] Analytic capacitor voltage, in volts.
   \item[\(t\)] Elapsed time, in seconds, with \(t\geq0\).
-  \item[\(V_0\)] Initial capacitor voltage, in volts.
-  \item[\(\exp\)] Natural exponential of the dimensionless argument \(-t/\tau\).
-  \item[\(\tau\)] Positive time constant, in seconds.
+  \item[\(V_0\)] Positive initial voltage, in volts.
+  \item[\(\int\)] Definite integral over the interval from zero to \(t\).
   \item[\(R\)] Resistance, in ohms.
   \item[\(C\)] Capacitance, in farads.
+  \item[\(\nerudadifferential\)] Differential symbol for integration.
+  \item[\(s\)] Integration variable, in seconds.
+  \item[\(\exp\)] Natural exponential of the dimensionless argument \(-t/\tau\).
+  \item[\(\tau\)] Positive time constant, in seconds.
 \end{description}
 \end{samepage}

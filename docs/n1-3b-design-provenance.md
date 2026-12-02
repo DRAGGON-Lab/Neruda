@@ -21,3 +21,10 @@ four-page preview at `0285be965e24bb89b6edac661d22ab5d64bf157f` and its
 palette, theme and lab-name use. The integration promotes those treatments
 to the shared article and Beamer packages. Both standalone bundles include
 the palette and the verbatim `LICENSE.LaTexProjects` notice.
+
+The N1.3b acceptance work adds an original [TikZ discharge loop](../templates/common/src/figures/rc-schematic.tex)
+and [notation fixture](../examples/notation/README.md). The plot and table
+rows share the existing synthetic model and are recorded together by the
+figure receipt. The [writing guide](../templates/common/docs/writing-guide.md)
+uses an original abstract based on that example and links the publisher
+guidance used as editorial references.

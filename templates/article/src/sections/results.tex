@@ -8,7 +8,8 @@ Equation~\eqref{eq:discharge} predicts
 \nerudaquantity{\nerudaRCOneTau}{\volt}. On the shared comparison grid,
 the largest absolute difference between the analytic and forward Euler
 predictions is \nerudaquantity{\nerudaRCMaxError}{\volt} at
-\nerudaquantity{\nerudaRCErrorTime}{\second} (Figure~\ref{fig:discharge}).
+\nerudaquantity{\nerudaRCErrorTime}{\second}
+(Figure~\ref{fig:discharge} and Table~\ref{tab:discharge-samples}).
 
 \begin{figure}[htbp]
   \centering
@@ -19,3 +20,17 @@ predictions is \nerudaquantity{\nerudaRCMaxError}{\volt} at
     to guide the eye.}
   \label{fig:discharge}
 \end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Selected grid samples from the synthetic discharge. The gap is
+    the absolute voltage difference before rounding.}
+  \label{tab:discharge-samples}
+  \begin{tabular}{lrrrr}
+    \toprule
+    Sample & Time (s) & Analytic (V) & Euler (V) & Gap (V) \\
+    \midrule
+    \nerudaRCsampleRows
+    \bottomrule
+  \end{tabular}
+\end{table}

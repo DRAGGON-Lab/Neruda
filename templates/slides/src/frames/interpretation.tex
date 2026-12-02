@@ -1,12 +1,17 @@
 \begin{frame}{The analytic curve benchmarks the time step}
   \begin{block}{Ideal circuit}
-    In the synthetic case, the analytic prediction reaches
+    Equation~\eqref{eq:discharge} gives
     \nerudaquantity{\nerudaRCOneTau}{\volt} after one time constant,
     about 37 percent of the starting voltage.
   \end{block}
   \begin{alertblock}{Scope of the comparison}
-    The gap reports numerical discretization error on the chosen grid.
-    A comparison with measurements would need component tolerances and
-    the loading of the measuring instrument.
+    \begin{itemize}
+      \item The gap measures discretization error on this grid.
+      \item A comparison with measurements would also need
+        \begin{itemize}
+          \item component tolerances,
+          \item the loading of the measuring instrument.
+        \end{itemize}
+    \end{itemize}
   \end{alertblock}
 \end{frame}

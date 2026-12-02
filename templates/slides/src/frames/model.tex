@@ -1,16 +1,30 @@
 \begin{frame}{The time constant sets the decay rate}
-  Disconnect the source and discharge the capacitor through a single
-  resistor. The ideal model predicts exponential decay \autocite{openstax-rc}.
-  \[
-    V(t)=V_0\exp(-t/\tau), \qquad \tau=RC .
-  \]
-  \begin{description}
-    \item[\(V\)] Analytic capacitor voltage (V).
-    \item[\(t\)] Time since disconnection (s), with \(t\geq 0\).
-    \item[\(V_0\)] Initial capacitor voltage (V).
-    \item[\(\exp\)] Natural exponential of the dimensionless argument \(-t/\tau\).
-    \item[\(\tau\)] Positive time constant (s).
-    \item[\(R\)] Constant positive resistance (\unit{\ohm}).
-    \item[\(C\)] Constant positive capacitance (\unit{\farad}).
-  \end{description}
+  The capacitor discharges through the resistor (Figure~\ref{fig:discharge-loop})
+  \autocite{openstax-rc}.
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.33\textwidth}
+      \begin{figure}
+        \nerudaRCschematic
+        \caption{Ideal discharge loop.}
+        \label{fig:discharge-loop}
+      \end{figure}
+    \end{column}
+    \begin{column}{.64\textwidth}
+      \begin{equation}
+        V(t)=V_0\exp(-t/\tau), \qquad \tau=RC .
+        \label{eq:discharge}
+      \end{equation}
+      \small
+      \begin{description}
+        \setlength{\itemsep}{0pt}
+        \item[\(V\)] Capacitor voltage, in volts.
+        \item[\(t\)] Time since disconnection (s), \(t\geq 0\).
+        \item[\(V_0\)] Initial capacitor voltage, in volts.
+        \item[\(\exp\)] Natural exponential of a dimensionless input.
+        \item[\(\tau\)] Positive time constant, in seconds.
+        \item[\(R\)] Positive resistance (\unit{\ohm}).
+        \item[\(C\)] Positive capacitance (\unit{\farad}).
+      \end{description}
+    \end{column}
+  \end{columns}
 \end{frame}

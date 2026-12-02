@@ -51,19 +51,19 @@ for the source and derived identities.
 
 ## Figures and output checks
 
-The article starter generates its synthetic coordinate-scaling PNG before
-compilation. From a newly scaffolded article project:
+The article and slides generate their synthetic RC discharge plot and sample
+rows before compilation. From a newly scaffolded project:
 
 ```sh
 python3 figures/source/build.py
 python3 scripts/latex.py build --project . --lock tools/texlive-lock.json \
-  --figure-receipt src/figures/generated/coordinate-scaling.receipt.json
+  --figure-receipt src/figures/generated/rc-discharge.receipt.json
 ```
 
-Pass one `--figure-receipt PATH` per generated image the entry uses. The
+Pass one `--figure-receipt PATH` per generated figure the entry uses. The
 receipt's generator, data and output paths are project-relative. The build
 verifies their hashes and checks the TeX recorder for the corresponding
-image. Every consumed input in `src/figures/generated/` requires a receipt.
+file. Every consumed input in `src/figures/generated/` requires a receipt.
 Projects without generated figures use the existing build command.
 
 Every build creates a fresh project-local `build/<unique-id>`. Its version 2
