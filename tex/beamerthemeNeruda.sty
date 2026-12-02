@@ -1,52 +1,150 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{beamerthemeNeruda}[2026/11/28 Neruda presentation and handout layout]
+\ProvidesPackage{beamerthemeNeruda}[2026/12/02 v0.1 DRAGGON presentation and handout layout]
+\RequirePackage{neruda,neruda-palette}
 
-\setbeamersize{text margin left=10mm,text margin right=10mm}
+% The margin and structural rule adapt visual ideas from LaTexProjects
+% tex/beamerthemeDRAGGON.sty (MIT). See tex/LICENSE.LaTexProjects.
+\newlength{\neruda@margin}
+\setlength{\neruda@margin}{8mm}
+\DeclareOptionBeamer{margin}{\setlength{\neruda@margin}{#1}}
+\ProcessOptionsBeamer
+\ifdim\neruda@margin<0pt
+  \PackageError{beamerthemeNeruda}{The margin must be non-negative}{Use a TeX length such as 8mm.}
+\fi
+\ifdim\neruda@margin>.25\paperwidth
+  \PackageError{beamerthemeNeruda}{The margin exceeds one quarter of the paper width}%
+    {Use a smaller margin so the footer and body fit.}
+\fi
+\setbeamersize{text margin left=\neruda@margin,text margin right=\neruda@margin}
 \setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{items}[circle]
 \setbeamertemplate{bibliography item}[text]
-\setbeamercolor{background canvas}{bg=white}
-\setbeamercolor{normal text}{fg=NerudaNavy,bg=white}
-\setbeamercolor{structure}{fg=NerudaTeal}
-\setbeamercolor{frametitle}{fg=NerudaNavy}
+
+\colorlet{neruda canvas}{DRAGGONPaper}
+\mode<handout>{\colorlet{neruda canvas}{white}}
+\setbeamercolor{background canvas}{bg=neruda canvas}
+\setbeamercolor{normal text}{fg=DRAGGONInk,bg=neruda canvas}
+\setbeamercolor{structure}{fg=DRAGGONBullet}
+\setbeamercolor{frametitle}{fg=DRAGGONInk}
+\setbeamercolor{framesubtitle}{fg=DRAGGONMuted}
+\setbeamercolor{bibliography entry note}{fg=DRAGGONMuted}
+\setbeamercolor{title page}{fg=DRAGGONInk}
+\setbeamercolor{footline}{fg=DRAGGONMuted,bg=neruda canvas}
+\setbeamercolor{block title}{fg=white,bg=DRAGGONDeepViolet}
+\setbeamercolor{block body}{fg=DRAGGONInk,bg=DRAGGONViolet!9!white}
+\setbeamercolor{block title alerted}{fg=DRAGGONInk,bg=DRAGGONGreen}
+\setbeamercolor{block body alerted}{fg=DRAGGONInk,bg=DRAGGONGreen!10!white}
+\setbeamercolor{block title example}{fg=DRAGGONInk,bg=DRAGGONOrange}
+\setbeamercolor{block body example}{fg=DRAGGONInk,bg=DRAGGONOrange!9!white}
+\mode<handout>{%
+  \setbeamercolor{block body}{bg=white}
+  \setbeamercolor{block body alerted}{bg=white}
+  \setbeamercolor{block body example}{bg=white}
+}
+
 \setbeamerfont{frametitle}{size=\Large,series=\bfseries}
 \setbeamerfont{title}{size=\huge,series=\bfseries}
-\setbeamercolor{title}{fg=NerudaNavy}
-\setbeamercolor{subtitle}{fg=NerudaTeal}
-\setbeamercolor{neruda title identity}{fg=NerudaTeal}
-\setbeamercolor{neruda footer}{fg=NerudaTeal,bg=white}
-\setbeamercolor{bibliography entry note}{fg=NerudaTeal}
+\setbeamerfont{subtitle}{size=\large,series=\mdseries}
+\setbeamerfont{footline}{size=\scriptsize}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\newcommand{\neruda@blockbegin}[2]{%
+  \par\vskip\medskipamount
+  \setbeamercolor{local structure}{fg=#2}%
+  \begin{beamercolorbox}[sep=1.3mm]{block title#1}
+    \usebeamerfont{block title}\strut\insertblocktitle
+  \end{beamercolorbox}%
+  \nointerlineskip
+  \begin{beamercolorbox}[sep=1.3mm,vmode]{block body#1}%
+}
+\newcommand{\neruda@blockend}{\end{beamercolorbox}}
+\setbeamertemplate{block begin}{\neruda@blockbegin{}{DRAGGONBullet}}
+\setbeamertemplate{block alerted begin}{\neruda@blockbegin{ alerted}{DRAGGONDeepViolet}}
+\setbeamertemplate{block example begin}{\neruda@blockbegin{ example}{DRAGGONInk}}
+\setbeamertemplate{block end}{\neruda@blockend}
+\setbeamertemplate{block alerted end}{\neruda@blockend}
+\setbeamertemplate{block example end}{\neruda@blockend}
 
 \setbeamertemplate{frametitle}{%
-  \vskip1ex%
-  {\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle\par}%
-  \ifx\insertframesubtitle\@empty\else
-    {\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}\insertframesubtitle\par}%
-  \fi
-}
-\setbeamertemplate{footline}{%
-  \begin{beamercolorbox}[wd=\paperwidth,ht=3ex,dp=1.5ex,leftskip=10mm,rightskip=10mm]{neruda footer}%
-    \nerudalab\hfill\insertframenumber
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,leftskip=\neruda@margin,rightskip=\neruda@margin]{frametitle}
+    \vskip2.6mm
+    \raggedright\leftskip=\neruda@margin\advance\rightskip by \neruda@margin\relax
+    {\usebeamerfont{frametitle}\insertframetitle\par}%
+    \ifx\insertframesubtitle\@empty\else
+      {\usebeamercolor[fg]{framesubtitle}\usebeamerfont{framesubtitle}\insertframesubtitle\par}%
+    \fi
+    \vskip2.3mm
+  \end{beamercolorbox}%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=.8pt,dp=0pt]{background canvas}
+    \hbox{{\color{DRAGGONViolet}\rule{\dimexpr\paperwidth-\neruda@margin\relax}{.8pt}}%
+          {\color{DRAGGONGreen}\rule{\neruda@margin}{.8pt}}}%
   \end{beamercolorbox}%
 }
-\setbeamertemplate{title page}{%
-  {\usebeamercolor[fg]{neruda title identity}\bfseries\nerudalab\par}%
-  \vskip1.2em%
-  {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}%
-  \vskip.65em%
-  {\usebeamercolor[fg]{subtitle}\insertsubtitle\par}%
-  \vskip1.5em%
-  {\usebeamercolor[fg]{title}\insertauthor\par}%
+
+% Keep the identity and frame count in fixed positions even when a title
+% has no short form. An overlong short title is omitted from the footer.
+\newsavebox{\neruda@shorttitle}
+\newlength{\neruda@footerside}
+\setlength{\neruda@footerside}{.4\dimexpr\paperwidth-\neruda@margin*2\relax}
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=3ex,dp=1.4ex,leftskip=\neruda@margin,rightskip=\neruda@margin]{footline}%
+    \usebeamerfont{footline}%
+    \sbox{\neruda@shorttitle}{\insertshorttitle}%
+    \makebox[\neruda@footerside][l]{%
+      \ifdim\wd\neruda@shorttitle>\neruda@footerside\else\usebox{\neruda@shorttitle}\fi}%
+    \hfill\nerudalab\hfill
+    \makebox[\neruda@footerside][r]{%
+      \ifbeamer@noframenumbering\else\insertframenumber\,/\,\inserttotalframenumber\fi}%
+  \end{beamercolorbox}%
 }
-\newcommand{\nerudatitleframe}{%
+
+% Beamer initializes the date to \today. Suppress that implicit value in
+% the template while preserving the author's use of the standard commands.
+\def\neruda@defaultdate{\today}
+\newcommand{\neruda@titlemetadata}{%
+  \ifx\beamer@andstripped\@empty\else\insertauthor\par\fi
+  \ifx\insertinstitute\@empty\else\insertinstitute\par\fi
+  \ifx\insertdate\@empty\else
+    \ifx\insertdate\neruda@defaultdate\else\insertdate\par\fi
+  \fi
+}
+\newcommand{\neruda@titlerule}{%
+  \hbox{{\color{DRAGGONViolet}\rule{19mm}{1pt}}%
+        {\color{DRAGGONGreen}\rule{6mm}{1pt}}}%
+}
+\setbeamertemplate{title page}{%
+  \usebeamercolor[fg]{title page}\raggedright
+  {\small\bfseries\nerudalab\par}%
+  \vskip5mm
+  {\usebeamerfont{title}\inserttitle\par}%
+  \ifx\insertsubtitle\@empty\else
+    \vskip2.5mm{\usebeamerfont{subtitle}\insertsubtitle\par}%
+  \fi
+  \vskip5mm
+  \neruda@titlerule
+  \vskip.8ex
+  {\small\neruda@titlemetadata}%
+}
+\setbeamertemplate{section page}{%
+  \usebeamercolor[fg]{title page}\raggedright
+  {\small\bfseries\nerudalab\par}%
+  \vskip5mm
+  {\usebeamerfont{title}\insertsectionhead\par}%
+  \vskip5mm
+  \neruda@titlerule
+}
+\newcommand{\neruda@identityframe}[1]{%
   \begingroup
   \mode<beamer>{%
-    \setbeamercolor{background canvas}{bg=NerudaNavy}%
-    \setbeamercolor{title}{fg=white}%
-    \setbeamercolor{subtitle}{fg=NerudaLightTeal}%
-    \setbeamercolor{neruda title identity}{fg=NerudaLightTeal}%
+    \setbeamercolor{background canvas}{bg=DRAGGONDeepViolet}%
+    \setbeamercolor{title page}{fg=white}%
   }%
-  \begin{frame}[plain]
-    \titlepage
-  \end{frame}
+  \begin{frame}[plain,noframenumbering]
+    #1%
+  \end{frame}%
   \endgroup
 }
+\newcommand{\nerudatitleframe}{\neruda@identityframe{\titlepage}}
+\newcommand{\nerudasectionframe}{\neruda@identityframe{\sectionpage}}
+\endinput

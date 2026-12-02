@@ -24,6 +24,8 @@ SHARED = {
     "scripts/latex.py": "scripts/latex.py",
     "tools/texlive-lock.json": "tools/texlive-lock.json",
     "src/neruda.sty": "tex/neruda.sty",
+    "src/neruda-palette.sty": "tex/neruda-palette.sty",
+    "LICENSE.LaTexProjects": "tex/LICENSE.LaTexProjects",
     "src/bib/references.bib": "templates/common/src/bib/references.bib",
 }
 ARTICLE = (

@@ -1,6 +1,9 @@
 # DRAGGON Lab scientific authoring design v0.1
 
-Candidate for PI approval under [N1.3b](https://github.com/DRAGGON-Lab/Neruda/issues/16).
+The maintainer’s approved Epic #3 plan records PI approval under
+[N1.3b](https://github.com/DRAGGON-Lab/Neruda/issues/16) for the four-page
+preview at `0285be965e24bb89b6edac661d22ab5d64bf157f`, including its
+palette, theme and plain-text lab name.
 The accepted implementation base is N1.4 merge
 `7757475fffab4fcbb83c773c8f74d7c589704008`. The preview sources live under
 [examples/design-preview](../examples/design-preview/), with the canonical
@@ -63,7 +66,7 @@ emphasis. Keep mathematical variables and upright units visually distinct.
 - The 16:9 screen title uses white on deep violet and a short violet-to-green
   rule. Its title and subtitle share the left content edge with the slides.
   The plain-text lab name precedes the title.
-- Content titles wrap within the text margins. Both margins use 8 mm. The
+- Content titles wrap within the text margins. Both margins default to 8 mm. The
   frame title and footer share those margins. The violet frame rule spans
   from the left edge to the right content boundary, with green across the
   remaining right margin.
@@ -73,10 +76,24 @@ emphasis. Keep mathematical variables and upright units visually distinct.
   Give each frame one main claim and leave sufficient space for its heading
   and content. The white handout uses the same 16:9 content source.
 
+## Shared package options
+
+Load `neruda-article` for the article treatment and `\usetheme{Neruda}`
+for Beamer. To change both slide margins, use `\usetheme[margin=10mm]{Neruda}`.
+Use a non-negative TeX length up to a quarter of the slide width.
+
+Use Beamer's standard metadata commands and `\nerudatitleframe`. Empty
+subtitle, author, institute and date values use no metadata rows. Use
+`\date{December 2026}` to print a date. Set a compact footer title with
+`\title[Brief title]{Full title}`. A short title that cannot fit its footer
+column is omitted. To add a divider, call `\nerudasectionframe` after
+`\section{...}` or register it with `\AtBeginSection`. Neither the title
+nor the divider consumes a content-frame number. Overlays share the same
+number; use Beamer's `noframenumbering` option for other exclusions.
+
 ## Review and change control
 
 PI approval applies to the exact PDF and rendered-page identities in the
 [four-page review record](evidence/n1-3b-design/README.md). The integration
-PR carries the approved treatment into new scaffolds, adds the full title
-and divider options, and validates the worked example and notation
-catalogue. Existing project snapshots own their bundled sources.
+PR carries the approved treatment into new scaffolds, adds the title and divider options. The showcase validation covers the
+worked example and notation catalogue. Existing project snapshots own their bundled sources.
