@@ -1,17 +1,18 @@
 \begin{frame}{The analytic curve benchmarks the time step}
-  \begin{block}{Ideal circuit}
+  \begin{block}{The model predicts}
     Equation~\eqref{eq:discharge} gives
-    \nerudaquantity{\nerudaRCOneTau}{\volt} after one time constant,
-    about 37 percent of the starting voltage. The same fraction
-    remains after each successive time constant.
+    \nerudaquantity{\nerudaRCOneTau}{\volt} after one time constant.
+    Each interval of that length leaves about 37\% of its starting voltage.
   \end{block}
-  \begin{alertblock}{Scope of the comparison}
+
+  The gap on the shared grid measures discretization error.
+  \begin{alertblock}{A measurement check needs}
     \begin{itemize}
-      \item The gap measures discretization error on this grid.
-      \item A comparison with measurements would also need
+      \item Voltage readings at the same times
+      \item Component and instrument checks
         \begin{itemize}
-          \item component tolerances,
-          \item the loading of the measuring instrument.
+          \item Resistor and capacitor tolerances
+          \item Voltage uncertainty and meter loading
         \end{itemize}
     \end{itemize}
   \end{alertblock}
