@@ -8,6 +8,8 @@ slide margins with `\usetheme[margin=10mm]{Neruda}` in `src/presentation.tex`.
 See the [writing guide](docs/writing-guide.md), [notation catalogue](docs/notation.md)
 and [review instructions](docs/review.md).
 
+Use the [DRAGGON Lab branding assets](src/branding/README.md) when the document needs the lab logo.
+
 ## Text box colors
 
 - Use `block` (purple) for the main point, definition, or result.
