@@ -17,16 +17,16 @@ The accepted implementation base is N1.4 merge
 | `DRAGGONPaper` | `#F8FAFC` | Article and slide canvas |
 | `DRAGGONInk` | `#201D30` | Body text, mathematics, axes and labels |
 | `DRAGGONMuted` | `#554987` | Secondary text, article lab name and slide footer |
-| `DRAGGONViolet` | `#995CD0` | Structural rules and light block-body tint |
-| `DRAGGONDeepViolet` | `#554987` | Dark title and divider canvas, normal block header, article links and primary plot stroke |
+| `DRAGGONViolet` | `#995CD0` | Structural rules, normal block header and light block-body tint |
+| `DRAGGONDeepViolet` | `#554987` | Dark title and divider canvas, article links and primary plot stroke |
 | `DRAGGONBullet` | `#5549B7` | Ordinary list markers |
 | `DRAGGONGreen` | `#8EDF5F` | Rule ending and alert header fill |
 | `DRAGGONOrange` | `#EC7744` | Example header fill |
 
 `DRAGGONMuted` and `DRAGGONDeepViolet` share a value and carry distinct roles.
-White is the handout canvas and the foreground on dark titles and normal
-block headers. Use ink on green or orange fills. Reserve base violet for
-structural marks and tints. Its contrast on paper is 4.18:1.
+White is the handout canvas and the foreground on dark title pages.
+Normal block headers use black text on violet. Use ink on green or
+orange fills. The violet rules have a contrast of 4.18:1 on paper.
 
 The design targets 4.5:1 for normal text and 3:1 for large text using
 sRGB relative luminance and unrounded ratios. The tested title and header
@@ -41,6 +41,7 @@ pairing clears both thresholds.
 | Muted on white or white on deep violet | 7.81:1 |
 | Bullet on paper | 6.64:1 |
 | Bullet on white | 6.95:1 |
+| Black on violet | 4.80:1 |
 | Ink on green | 10.06:1 |
 | Ink on orange | 5.70:1 |
 

@@ -31,7 +31,7 @@ class DesignPreviewTests(unittest.TestCase):
         self.assertCountEqual(definitions, TOKENS.items())
 
     def test_text_contrast(self):
-        colors = {**TOKENS, "white": "FFFFFF"}
+        colors = {**TOKENS, "white": "FFFFFF", "black": "000000"}
         pairs = (
             ("DRAGGONInk", "DRAGGONPaper", 4.5),
             ("DRAGGONInk", "white", 4.5),
@@ -42,6 +42,7 @@ class DesignPreviewTests(unittest.TestCase):
             ("DRAGGONBullet", "white", 4.5),
             ("white", "DRAGGONDeepViolet", 4.5),
             ("white", "DRAGGONDeepViolet", 3.0),
+            ("black", "DRAGGONViolet", 4.5),
             ("DRAGGONInk", "DRAGGONGreen", 4.5),
             ("DRAGGONInk", "DRAGGONOrange", 4.5),
         )
