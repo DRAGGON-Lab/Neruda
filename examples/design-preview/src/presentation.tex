@@ -1,0 +1,35 @@
+\usetheme{NerudaPreview}
+\title[Capacitor discharge]{Predicting ideal capacitor discharge}
+\subtitle{A time constant for comparing exact and numerical trajectories}
+\author{}
+\institute{}
+\date{}
+
+\begin{document}
+\mode<beamer>{\nerudatitleframe}
+\begin{frame}[t]{The time constant tells us how much voltage remains after a fixed interval}
+  \begin{block}{Prediction}
+    After \nerudaquantity{2}{\second}, the voltage falls from
+    \nerudaquantity{4}{\volt} to about \nerudaquantity{1.47}{\volt}.
+  \end{block}
+  \vskip2.5mm
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.48\textwidth}
+      \begin{alertblock}{Model assumptions}
+        \begin{itemize}
+          \item Fixed resistance and capacitance
+          \item No connected voltage source
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+    \begin{column}{.48\textwidth}
+      \begin{exampleblock}{Numerical check}
+        \begin{itemize}
+          \item Compare at the same times
+          \item Use the exact voltage as reference
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+\end{document}

@@ -1,0 +1,8 @@
+article/page-1-color.png: 0 changed pixels of 3183000
+article/page-1-gray.png: 0 changed pixels of 3183000
+handout/page-1-color.png: 0 changed pixels of 1266000
+handout/page-1-gray.png: 0 changed pixels of 1266000
+slides/page-1-color.png: 0 changed pixels of 1266000
+slides/page-1-gray.png: 0 changed pixels of 1266000
+slides/page-2-color.png: 0 changed pixels of 1266000
+slides/page-2-gray.png: 0 changed pixels of 1266000

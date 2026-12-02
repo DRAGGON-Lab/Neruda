@@ -138,3 +138,9 @@ The coordinate-scaling generator and synthetic input values derive from the
 Neruda N1.3 worked example. Both are project-owned and MIT-licensed. The
 scaffolder bundles these inputs and generates the PNG only when the author
 runs the figure command.
+
+## N1.3b design preview
+
+The [design provenance record](../docs/n1-3b-design-provenance.md) records
+component-level clearance, pinned SHA-256 values, the retained MIT notice and
+the adaptations prepared for PI review under issue #16.
