@@ -8,6 +8,15 @@ slide margins with `\usetheme[margin=10mm]{Neruda}` in `src/presentation.tex`.
 See the [writing guide](docs/writing-guide.md), [notation catalogue](docs/notation.md)
 and [review instructions](docs/review.md).
 
+## Text box colors
+
+- Use `block` (purple) for the main point, definition, or result.
+- Use `exampleblock` (green) for an example or supporting detail.
+- Reserve `alertblock` (orange) for a key highlight or an important caveat.
+
+Give every block a descriptive heading so its purpose is clear in a grayscale
+handout.
+
 ## Section dividers
 
 Start each main section with `\section{Section title}` in `src/presentation.tex`.

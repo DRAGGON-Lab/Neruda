@@ -30,12 +30,14 @@
 \setbeamercolor{bibliography entry note}{fg=DRAGGONMuted}
 \setbeamercolor{title page}{fg=DRAGGONInk}
 \setbeamercolor{footline}{fg=DRAGGONMuted,bg=neruda canvas}
-\setbeamercolor{block title}{fg=white,bg=DRAGGONViolet}
+% Violet is the default, green supports it, and orange marks exceptional emphasis.
+% Tint the white-on-color headers with ink for projection and print contrast.
+\setbeamercolor{block title}{fg=white,bg=DRAGGONViolet!97!DRAGGONInk}
 \setbeamercolor{block body}{fg=DRAGGONInk,bg=DRAGGONViolet!9!white}
-\setbeamercolor{block title alerted}{fg=DRAGGONInk,bg=DRAGGONGreen}
-\setbeamercolor{block body alerted}{fg=DRAGGONInk,bg=DRAGGONGreen!10!white}
-\setbeamercolor{block title example}{fg=white,bg=DRAGGONOrange}
-\setbeamercolor{block body example}{fg=DRAGGONInk,bg=DRAGGONOrange!9!white}
+\setbeamercolor{block title example}{fg=DRAGGONInk,bg=DRAGGONGreen}
+\setbeamercolor{block body example}{fg=DRAGGONInk,bg=DRAGGONGreen!10!white}
+\setbeamercolor{block title alerted}{fg=white,bg=DRAGGONOrange!72!DRAGGONInk}
+\setbeamercolor{block body alerted}{fg=DRAGGONInk,bg=DRAGGONOrange!9!white}
 \mode<handout>{%
   \setbeamercolor{block body}{bg=white}
   \setbeamercolor{block body alerted}{bg=white}
