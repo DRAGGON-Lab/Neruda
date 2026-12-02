@@ -137,7 +137,8 @@ class ScaffoldTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             results.append({path.name: path.read_bytes() for path in generated.iterdir()})
         self.assertEqual(results[0], results[1])
-        self.assertTrue(results[0]["coordinate-scaling.png"].startswith(b"\x89PNG\r\n\x1a\n"))
+        self.assertEqual(set(results[0]), {"rc-discharge.tex", "rc-discharge.receipt.json"})
+        self.assertIn(rb"\begin{tikzpicture}", results[0]["rc-discharge.tex"])
 
     def test_invalid_names_and_traversal(self):
         for name in ("", "Upper", "under_score", "naïve", "a--b", "-foo", "foo-", "a/b",
