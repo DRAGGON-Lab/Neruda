@@ -137,23 +137,39 @@
   \vskip5mm
   \neruda@titlerule
 }
+% Fit the edge stripes within the content margins.
+\newlength{\neruda@covermargin}
+\setlength{\neruda@covermargin}{\neruda@margin}
+\ifdim\neruda@covermargin>8mm
+  \setlength{\neruda@covermargin}{8mm}
+\fi
+\newlength{\neruda@rightstripe}
+\setlength{\neruda@rightstripe}{\dimexpr\neruda@covermargin*17/80\relax}
+\newlength{\neruda@logoinset}
+\setlength{\neruda@logoinset}{5mm}
+\newlength{\neruda@logoright}
+\setlength{\neruda@logoright}{\neruda@logoinset}
+\mode<beamer>{\addtolength{\neruda@logoright}{\neruda@rightstripe}}
+\setbeamertemplate{neruda identity logo}{}
+
 \newcommand{\neruda@identityframe}[1]{%
   \begingroup
   \mode<beamer>{%
     \setbeamercolor{background canvas}{bg=DRAGGONDeepViolet}%
     \setbeamercolor{title page}{fg=white}%
   }%
+  \ifbeamertemplateempty{neruda identity logo}{}{%
+    \AddToHookNext{shipout/foreground}{%
+      \put(\dimexpr\paperwidth-\neruda@logoright,\dimexpr-\paperheight+\neruda@logoinset){%
+        \makebox(0,0)[br]{\usebeamertemplate{neruda identity logo}}%
+      }%
+    }%
+  }%
   \begin{frame}[plain,noframenumbering]
     #1%
   \end{frame}%
   \endgroup
 }
-% The LaTexProjects accents fit within the content margins.
-\newlength{\neruda@covermargin}
-\setlength{\neruda@covermargin}{\neruda@margin}
-\ifdim\neruda@covermargin>8mm
-  \setlength{\neruda@covermargin}{8mm}
-\fi
 \newcommand{\nerudatitleframe}{%
   \begingroup
   \mode<beamer>{%
@@ -163,12 +179,24 @@
         {\color{DRAGGONViolet}\rule{\dimexpr\neruda@covermargin*3/10\relax}{\paperheight}}%
         {\color{DRAGGONGreen}\rule{\dimexpr\neruda@covermargin*7/40\relax}{\paperheight}}%
         \hfill
-        {\color{DRAGGONOrange}\rule{\dimexpr\neruda@covermargin*17/80\relax}{\paperheight}}%
+        {\color{DRAGGONOrange}\rule{\neruda@rightstripe}{\paperheight}}%
       }%
     }%
   }%
   \neruda@identityframe{\titlepage}%
   \endgroup
 }
-\newcommand{\nerudasectionframe}{\neruda@identityframe{\sectionpage}}
+\newcommand{\nerudasectionframe}{%
+  \begingroup
+  \mode<beamer>{%
+    \setbeamertemplate{background}{%
+      \hbox to\paperwidth{%
+        \hfill
+        {\color{DRAGGONGreen}\rule{\neruda@rightstripe}{\paperheight}}%
+      }%
+    }%
+  }%
+  \neruda@identityframe{\sectionpage}%
+  \endgroup
+}
 \endinput
