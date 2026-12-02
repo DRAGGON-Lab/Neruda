@@ -1,25 +1,34 @@
 \section{Reproducibility methods}
 
+\noindent\begin{minipage}{\linewidth}
 Forward Euler uses the current model slope from Equation~\eqref{eq:law}
 to advance one step.
-\begin{samepage}
 \begin{equation}
   U_{n+1}=U_n(1-h/\tau), \qquad U_0=V_0 .
   \label{eq:euler}
 \end{equation}
 \begin{description}
   \setlength{\itemsep}{0pt}
+  \setlength{\parskip}{0pt}
   \item[\(U\)] Forward Euler voltage, in volts.
   \item[\(n\)] Zero-based index of the current step. The subscript \(n+1\) denotes the next step.
   \item[\(h\)] Fixed time step, in seconds, with \(0<h<\tau\).
   \item[\(\tau\)] Positive time constant, in seconds.
   \item[\(V_0\)] Initial capacitor voltage, in volts.
 \end{description}
-\end{samepage}
+\end{minipage}
+
+\paragraph{Check against the analytic solution.}
+Both predictions must start at \(V_0\). With the chosen step, each Euler
+sample after time zero should fall below the analytic curve. A higher
+sample would flag mismatched inputs or an implementation error.
 
 The generator reads the versioned input
 \path{figures/source/rc-discharge.json} and computes both predictions
 from zero to \nerudaquantity{\nerudaRCEnd}{\second}. It samples both
 methods at multiples of \nerudaquantity{\nerudaRCStep}{\second} for the
 reported difference and uses a finer grid to draw the analytic curve.
-The figure receipt records the input, generator and figure hashes.
+Table~\ref{tab:discharge-samples} reports the initial, largest-gap and
+final samples on the grid shown by the Euler markers. If several samples
+share the largest gap, the generator reports the earliest. The figure
+receipt records the input, generator and generated TeX hashes.

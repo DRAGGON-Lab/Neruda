@@ -30,6 +30,7 @@ SHARED = {
     "docs/writing-guide.md": "templates/common/docs/writing-guide.md",
     "docs/notation.md": "templates/common/docs/notation.md",
     "docs/review.md": "templates/common/docs/review.md",
+    "src/figures/rc-schematic.tex": "templates/common/src/figures/rc-schematic.tex",
     "figures/source/build.py": "templates/common/figures/source/build.py",
     "figures/source/rc-discharge.json": "templates/common/figures/source/rc-discharge.json",
 }

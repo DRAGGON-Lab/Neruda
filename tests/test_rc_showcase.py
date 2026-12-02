@@ -28,6 +28,26 @@ class RCShowcaseTests(unittest.TestCase):
         self.assertEqual(time, 2)
         self.assertAlmostEqual(float(exact - euler), 0.2058927646857693)
 
+    def test_table_uses_unrounded_paired_samples_from_the_plot_parameters(self):
+        defaults = json.loads(build.DATA.read_text())
+        cases = (
+            (defaults, (
+                "Initial & 0 & 4.000 & 4.000 & 0.000",
+                "Largest gap & 2 & 1.472 & 1.266 & 0.206",
+                "Final & 6 & 0.199 & 0.127 & 0.072",
+            )),
+            (defaults | {"initial_voltage_volt": "8", "end_seconds": "0.5"}, (
+                "Initial & 0 & 8.000 & 8.000 & 0.000",
+                "Largest gap & 0.5 & 6.230 & 6.000 & 0.230",
+                "Final & 0.5 & 6.230 & 6.000 & 0.230",
+            )),
+        )
+        for params, expected in cases:
+            with self.subTest(params=params):
+                tex = build.plot(params).decode("ascii")
+                rows = tex.split(r"\newcommand{\nerudaRCsampleRows}{%" + "\n")[1].splitlines()[:3]
+                self.assertEqual(rows, [row + r" \\" for row in expected])
+
     def test_invalid_model_inputs_are_refused(self):
         defaults = json.loads(build.DATA.read_text())
         for edit in ({"version": True}, {"step_seconds": "2"},

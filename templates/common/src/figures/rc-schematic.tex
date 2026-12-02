@@ -1,0 +1,16 @@
+% Ideal discharge loop after the external source is disconnected.
+\newcommand{\nerudaRCschematic}{%
+  \begin{tikzpicture}[x=8mm,y=7mm,line width=.8pt,DRAGGONInk,font=\small]
+    % Top branch with a zigzag resistor and right branch with two capacitor plates.
+    \draw (0,0) -- (0,2) -- (.8,2)
+      -- (1,2.2) -- (1.2,1.8) -- (1.4,2.2) -- (1.6,1.8)
+      -- (1.8,2.2) -- (2,1.8) -- (2.2,2) -- (3,2) -- (3,1.12);
+    \draw (3,.88) -- (3,0) -- (0,0);
+    \draw (2.65,1.12) -- (3.35,1.12) (2.65,.88) -- (3.35,.88);
+    \node[above] at (1.5,2.22) {\(R\)};
+    \node[left] at (2.6,1) {\(C\)};
+    \node[right] at (3.4,1.48) {\(+\)};
+    \node[right] at (3.4,.52) {\(-\)};
+    \node[right] at (3.4,1) {\(V(t)\)};
+  \end{tikzpicture}%
+}

@@ -1,16 +1,31 @@
 \usetheme{Neruda}
-\usepackage{tikz}
+\usepackage{tikz,booktabs}
 \usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
 \addbibresource{bib/references.bib}
+\input{figures/rc-schematic}
 \input{figures/generated/rc-discharge}
+\setbeamertemplate{caption}[numbered]
 \input{metadata}
+\AtBeginSection[]{\nerudasectionframe}
 
 \begin{document}
 \nerudatitleframe
+
 \section{From circuit to prediction}
-\nerudasectionframe
 \input{frames/model}
+
+\section{Comparing the predictions}
 \input{frames/comparison}
 \input{frames/interpretation}
 \input{frames/documentation}
+
+\begingroup
+  \setbeamertemplate{title page}{%
+    \usebeamercolor[fg]{title page}\centering
+    {\usebeamerfont{title}Thank you!\par}
+    \vskip3mm
+    {\usebeamerfont{subtitle}Questions?\par}
+  }
+  \nerudatitleframe
+\endgroup
 \end{document}

@@ -4,6 +4,22 @@
 
   Both predictions use the versioned parameters in
   \path{figures/source/rc-discharge.json}.
-  Run \texttt{python3 figures/source/build.py} to regenerate the vector
-  figure and receipt used in the article, presentation and handout.
+  Run \texttt{python3 figures/source/build.py} to regenerate the plot,
+  table rows and receipt used in the article, presentation and handout.
+\end{frame}
+
+\begin{frame}[noframenumbering]{How forward Euler advances the voltage}{Backup}
+  Approximate the change over one step using the ideal model slope at
+  the start of that step.
+  \begin{equation}
+    U_{n+1}=U_n(1-h/\tau), \qquad U_0=V_0 .
+    \label{eq:euler}
+  \end{equation}
+  \begin{description}
+    \item[\(U\)] Forward Euler voltage, in volts.
+    \item[\(n\)] Zero-based step index. The next index is \(n+1\).
+    \item[\(h\)] Fixed time step, in seconds, with \(0<h<\tau\).
+    \item[\(\tau\)] Positive time constant, in seconds.
+    \item[\(V_0\)] Initial capacitor voltage, in volts.
+  \end{description}
 \end{frame}

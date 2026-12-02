@@ -30,11 +30,11 @@
 \setbeamercolor{bibliography entry note}{fg=DRAGGONMuted}
 \setbeamercolor{title page}{fg=DRAGGONInk}
 \setbeamercolor{footline}{fg=DRAGGONMuted,bg=neruda canvas}
-\setbeamercolor{block title}{fg=white,bg=DRAGGONDeepViolet}
+\setbeamercolor{block title}{fg=white,bg=DRAGGONViolet}
 \setbeamercolor{block body}{fg=DRAGGONInk,bg=DRAGGONViolet!9!white}
 \setbeamercolor{block title alerted}{fg=DRAGGONInk,bg=DRAGGONGreen}
 \setbeamercolor{block body alerted}{fg=DRAGGONInk,bg=DRAGGONGreen!10!white}
-\setbeamercolor{block title example}{fg=DRAGGONInk,bg=DRAGGONOrange}
+\setbeamercolor{block title example}{fg=white,bg=DRAGGONOrange}
 \setbeamercolor{block body example}{fg=DRAGGONInk,bg=DRAGGONOrange!9!white}
 \mode<handout>{%
   \setbeamercolor{block body}{bg=white}
@@ -113,6 +113,7 @@
   \hbox{{\color{DRAGGONViolet}\rule{19mm}{1pt}}%
         {\color{DRAGGONGreen}\rule{6mm}{1pt}}}%
 }
+\newcommand{\neruda@coverrule}{\neruda@titlerule}
 \setbeamertemplate{title page}{%
   \usebeamercolor[fg]{title page}\raggedright
   {\small\bfseries\nerudalab\par}%
@@ -122,7 +123,7 @@
     \vskip2.5mm{\usebeamerfont{subtitle}\insertsubtitle\par}%
   \fi
   \vskip5mm
-  \neruda@titlerule
+  \neruda@coverrule
   \vskip.8ex
   {\small\neruda@titlemetadata}%
 }
@@ -145,6 +146,27 @@
   \end{frame}%
   \endgroup
 }
-\newcommand{\nerudatitleframe}{\neruda@identityframe{\titlepage}}
+% The LaTexProjects accents fit within the content margins.
+\newlength{\neruda@covermargin}
+\setlength{\neruda@covermargin}{\neruda@margin}
+\ifdim\neruda@covermargin>8mm
+  \setlength{\neruda@covermargin}{8mm}
+\fi
+\newcommand{\nerudatitleframe}{%
+  \begingroup
+  \mode<beamer>{%
+    \let\neruda@coverrule\relax
+    \setbeamertemplate{background}{%
+      \hbox to\paperwidth{%
+        {\color{DRAGGONViolet}\rule{\dimexpr\neruda@covermargin*3/10\relax}{\paperheight}}%
+        {\color{DRAGGONGreen}\rule{\dimexpr\neruda@covermargin*7/40\relax}{\paperheight}}%
+        \hfill
+        {\color{DRAGGONOrange}\rule{\dimexpr\neruda@covermargin*17/80\relax}{\paperheight}}%
+      }%
+    }%
+  }%
+  \neruda@identityframe{\titlepage}%
+  \endgroup
+}
 \newcommand{\nerudasectionframe}{\neruda@identityframe{\sectionpage}}
 \endinput

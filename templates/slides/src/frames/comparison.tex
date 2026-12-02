@@ -1,15 +1,19 @@
 \begin{frame}{Forward Euler predicts a faster discharge}{Synthetic predictions}
   \begin{columns}[c,onlytextwidth]
-    \begin{column}{.65\textwidth}
-      \centering
-      \nerudaRCplot
+    \begin{column}{.62\textwidth}
+      \begin{figure}
+        \nerudaRCplot[\uncover<2->{\nerudaRCgap}]
+        \caption{Capacitor voltage over time.}
+        \label{fig:discharge}
+      \end{figure}
     \end{column}
-    \begin{column}{.33\textwidth}
-      \small
-      \begin{block}{Shared inputs}
-        Start at \nerudaquantity{\nerudaRCInitial}{\volt}.
-        The time constant is \nerudaquantity{\nerudaRCTau}{\second}.
-        Euler steps are \nerudaquantity{\nerudaRCStep}{\second} apart.
+    \begin{column}{.36\textwidth}
+      \begin{block}{The comparison uses}
+        \begin{itemize}
+          \item \nerudaquantity{\nerudaRCInitial}{\volt} initial voltage
+          \item \nerudaquantity{\nerudaRCTau}{\second} time constant
+          \item \nerudaquantity{\nerudaRCStep}{\second} Euler step
+        \end{itemize}
       \end{block}
       \uncover<2->{%
         \begin{exampleblock}{Largest gap on the grid}
@@ -19,4 +23,21 @@
       }
     \end{column}
   \end{columns}
+\end{frame}
+
+\begin{frame}{Three samples locate the largest gap}
+  Table~\ref{tab:discharge-samples} selects three samples from the synthetic
+  trajectories in Figure~\ref{fig:discharge}.
+  \begin{table}
+    \caption{Selected samples on the shared time grid.}
+    \label{tab:discharge-samples}
+    \begin{tabular}{lrrrr}
+      \toprule
+      Sample & Time (s) & Analytic (V) & Euler (V) & Gap (V) \\
+      \midrule
+      \nerudaRCsampleRows
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  The gap is the absolute voltage difference before rounding.
 \end{frame}

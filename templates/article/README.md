@@ -28,7 +28,7 @@ For a hash mismatch, compare the selected paths with your lab's provisioning
 record and ask the maintainer to verify the installation before rebuilding.
 
 Continue after preflight reports `integrity_verified`. Generate the
-vector plot from the versioned circuit parameters. The command returns the
+vector plot and sample table from the versioned circuit parameters. The command returns the
 project-relative path of its figure receipt.
 
 ```sh
@@ -44,7 +44,7 @@ python3 scripts/latex.py check --project . --entry src/main.tex --lock tools/tex
 
 Regenerate the figure after changing the generator or its parameters in
 `figures/source/`. To remove the example, replace the example sections or
-frames, remove the input of the generated TeX and omit the figure receipt
+frames, remove the example figure inputs and omit the figure receipt
 argument.
 
 Each run directory under `build/` contains its PDF, TeX and Biber logs,

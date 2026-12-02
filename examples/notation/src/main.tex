@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage{neruda-article}
+
+\title{Worked examples of mathematical notation}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Linear algebra}
+\begin{equation}
+  \nerudamatrix{A}\nerudavector{x}=\nerudavector{b}.
+\end{equation}
+\begin{description}
+  \item[\(\nerudamatrix{A}\)] Real matrix with two rows and three columns.
+  \item[\(\nerudavector{x}\)] Real column vector with three entries.
+  \item[\(\nerudavector{b}\)] Real column vector with two entries, obtained by matrix multiplication.
+\end{description}
+
+\section{Calculus}
+\begin{equation}
+  \int_0^1 f(x)\,\nerudadifferential x = \frac{1}{3},
+  \qquad f(x)=x^2.
+\end{equation}
+\begin{description}
+  \item[\(\int\)] Definite integral between the dimensionless bounds zero and one.
+  \item[\(f\)] Continuous real function that squares its input.
+  \item[\(x\)] Dimensionless real integration variable in the interval from zero to one.
+  \item[\(\nerudadifferential\)] Differential symbol for integration with respect to \(x\).
+\end{description}
+
+\section{Dynamical systems}
+\begin{equation}
+  \dot{x}(t)=-k x(t), \qquad x(0)=x_0 .
+\end{equation}
+\begin{description}
+  \item[\(\dot{x}\)] Time derivative of the state, in inverse seconds.
+  \item[\(x\)] Dimensionless scalar state.
+  \item[\(t\)] Elapsed time in seconds, with \(t\geq0\).
+  \item[\(k\)] Positive decay rate, in inverse seconds.
+  \item[\(x_0\)] Dimensionless initial state.
+\end{description}
+
+\newpage
+\section{Probability and statistics}
+\begin{equation}
+  \begin{aligned}
+    \Pr(X=1)&=p, \qquad \nerudaexpectation{X}=p,\\
+    \nerudavariance{X}&=p(1-p), \qquad \nerudacovariance{X}{Y}=0.
+  \end{aligned}
+\end{equation}
+\begin{description}
+  \item[\(\Pr\)] Probability under the joint law of the two trials.
+  \item[\(X\)] Bernoulli outcome taking values zero or one.
+  \item[\(p\)] Probability of outcome one, strictly between zero and one.
+  \item[\(\mathbb{E}\)] Expectation under the specified law.
+  \item[\(\operatorname{Var}\)] Variance under the specified law.
+  \item[\(\operatorname{Cov}\)] Covariance under the specified joint law.
+  \item[\(Y\)] A second Bernoulli outcome with the same law, independent of \(X\).
+    Both outcomes are bounded, so their moments are finite.
+\end{description}
+
+\section{Optimization}
+\begin{equation}
+  x^\star=\operatorname*{arg\,min}_{x\in[0,2]} (x-1)^2 = 1 .
+\end{equation}
+\begin{description}
+  \item[\(x^\star\)] Unique minimizer, the only feasible value at which the objective vanishes.
+  \item[\(\operatorname*{arg\,min}\)] Operator selecting a value where the objective is smallest.
+  \item[\(x\)] Dimensionless real decision variable between zero and two, including both endpoints.
+\end{description}
+
+\section{Dimensional quantities}
+\begin{equation}
+  v = \frac{\ell}{\Delta t}
+    = \frac{\nerudaquantity{6}{\metre}}{\nerudaquantity{2}{\second}}
+    = \nerudaquantity{3}{\metre\per\second}.
+\end{equation}
+\begin{description}
+  \item[\(v\)] Average speed, in metres per second.
+  \item[\(\ell\)] Distance travelled, in metres.
+  \item[\(\Delta t\)] Positive elapsed duration, in seconds.
+\end{description}
+
+\end{document}

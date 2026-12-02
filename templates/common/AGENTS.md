@@ -10,7 +10,9 @@ Replace the clearly labeled synthetic example before using the project for
 research. Keep metadata, sections or frames, and references in their own files.
 Use semantic labels and cite verified sources. Put symbol definitions immediately
 after each equation in order of first appearance, reading across and then down.
-Explain units, domains and assumptions where relevant.
+Explain units, domains and assumptions where relevant. Use the
+[scientific writing guide](docs/writing-guide.md) for the abstract and
+manuscript, and the [notation catalogue](docs/notation.md) for examples.
 
 Inspect the TeX and Biber logs and every PDF page before handoff. For slides,
 check the presentation and handout, including the visibility of overlay content.
