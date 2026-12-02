@@ -25,12 +25,13 @@ The accepted implementation base is N1.4 merge
 
 `DRAGGONMuted` and `DRAGGONDeepViolet` share a value and carry distinct roles.
 White is the handout canvas and the foreground on dark title pages.
-Normal block headers use black text on violet. Use ink on green or
-orange fills. The violet rules have a contrast of 4.18:1 on paper.
+Violet and orange block headers also use white text in the authoring
+refinement. Green headers use ink. The violet rules have a contrast
+of 4.18:1 on paper.
 
 The design targets 4.5:1 for normal text and 3:1 for large text using
-sRGB relative luminance and unrounded ratios. The tested title and header
-pairing clears both thresholds.
+sRGB relative luminance and unrounded ratios. The white text on violet
+and orange block headers measures below the normal-text target.
 [W3C contrast criterion](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html)
 
 | Pair | Ratio |
@@ -41,7 +42,8 @@ pairing clears both thresholds.
 | Muted on white or white on deep violet | 7.81:1 |
 | Bullet on paper | 6.64:1 |
 | Bullet on white | 6.95:1 |
-| Black on violet | 4.80:1 |
+| White on violet | 4.38:1 |
+| White on orange | 2.88:1 |
 | Ink on green | 10.06:1 |
 | Ink on orange | 5.70:1 |
 
