@@ -16,4 +16,8 @@ The preview article text, plot, and Beamer frame content are original Neruda
 material. The circuit equation follows the cited OpenStax explanation.
 Lab identity uses the existing Neruda plain-text name. Logos, publisher
 material, research and teaching sources, and the legacy placeholder links are
-outside this clearance. PI approval of the design itself is pending.
+outside this clearance. The maintainer’s approved Epic #3 plan records PI approval of the exact
+four-page preview at `0285be965e24bb89b6edac661d22ab5d64bf157f` and its
+palette, theme and lab-name use. The integration promotes those treatments
+to the shared article and Beamer packages. Both standalone bundles include
+the palette and the verbatim `LICENSE.LaTexProjects` notice.

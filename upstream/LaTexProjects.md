@@ -144,3 +144,10 @@ runs the figure command.
 The [design provenance record](../docs/n1-3b-design-provenance.md) records
 component-level clearance, pinned SHA-256 values, the retained MIT notice and
 the adaptations prepared for PI review under issue #16.
+
+## N1.3b disposition
+
+The approved design promotes the eight allowlisted colour values and the
+adapted Beamer treatment to the reusable styles. Both bundles carry the
+verbatim upstream MIT notice. The [design provenance](../docs/n1-3b-design-provenance.md)
+identifies source bytes, adaptation scope and the exact approved preview.

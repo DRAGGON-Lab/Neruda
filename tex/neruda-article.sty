@@ -1,24 +1,29 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{neruda-article}[2026/11/28 Neruda article layout]
+\ProvidesPackage{neruda-article}[2026/12/02 v0.1 DRAGGON article layout]
+\RequirePackage{neruda,neruda-palette}
 \RequirePackage[a4paper,margin=28mm]{geometry}
 \RequirePackage{microtype}
-\RequirePackage[colorlinks,linkcolor=NerudaTeal,citecolor=NerudaTeal,urlcolor=NerudaTeal]{hyperref}
+\RequirePackage{hyperref}
+\hypersetup{colorlinks,linkcolor=DRAGGONDeepViolet,citecolor=DRAGGONDeepViolet,
+  urlcolor=DRAGGONDeepViolet}
 
+\AtBeginDocument{\pagecolor{DRAGGONPaper}\color{DRAGGONInk}}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{.65em}
+\setlength{\parskip}{.55em}
 \renewcommand{\section}{\@startsection{section}{1}{0pt}%
   {-2.5ex plus -.8ex minus -.2ex}{.8ex plus .2ex}%
-  {\normalfont\sffamily\large\bfseries\color{NerudaNavy}}}
-
+  {\normalfont\sffamily\large\bfseries\color{DRAGGONInk}}}
 \renewcommand{\maketitle}{%
   {\sffamily
-    {\color{NerudaTeal}\bfseries\nerudalab\par}%
-    \vspace{1ex}%
-    {\color{NerudaNavy}\LARGE\bfseries\@title\par}%
-    \vspace{.5ex}%
-    {\small\@author\par\@date\par}%
+    {\small\bfseries\color{DRAGGONMuted}\nerudalab\par}%
+    \vspace{.75em}%
+    {\LARGE\bfseries\@title\par}%
+    \vspace{.5em}%
+    \ifx\@author\@empty\else{\small\@author\par}\fi
+    \ifx\@date\@empty\else{\small\@date\par}\fi
   }%
-  \vspace{.6em}%
-  {\color{NerudaTeal}\hrule height .8pt}%
-  \vspace{.5em}%
+  \vspace{.55em}%
+  {\color{DRAGGONViolet}\hrule height .8pt}%
+  \vspace{.65em}%
 }
+\endinput
