@@ -1,0 +1,22 @@
+\begin{frame}{Forward Euler predicts a faster discharge}{Synthetic predictions}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.65\textwidth}
+      \centering
+      \nerudaRCplot
+    \end{column}
+    \begin{column}{.33\textwidth}
+      \small
+      \begin{block}{Shared inputs}
+        Start at \nerudaquantity{\nerudaRCInitial}{\volt}.
+        The time constant is \nerudaquantity{\nerudaRCTau}{\second}.
+        Euler steps are \nerudaquantity{\nerudaRCStep}{\second} apart.
+      \end{block}
+      \uncover<2->{%
+        \begin{exampleblock}{Largest gap on the grid}
+          \nerudaquantity{\nerudaRCMaxError}{\volt} at
+          \nerudaquantity{\nerudaRCErrorTime}{\second}.
+        \end{exampleblock}%
+      }
+    \end{column}
+  \end{columns}
+\end{frame}

@@ -1,12 +1,16 @@
-\usepackage{neruda}
 \usetheme{Neruda}
+\usepackage{tikz}
 \usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
 \addbibresource{bib/references.bib}
+\input{figures/generated/rc-discharge}
 \input{metadata}
 
 \begin{document}
 \nerudatitleframe
-\input{frames/mapping}
-\input{frames/check}
+\section{From circuit to prediction}
+\nerudasectionframe
+\input{frames/model}
+\input{frames/comparison}
+\input{frames/interpretation}
 \input{frames/documentation}
 \end{document}

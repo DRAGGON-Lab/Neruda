@@ -1,13 +1,17 @@
 \documentclass[11pt]{article}
-\usepackage{neruda,neruda-article,graphicx}
+\usepackage{neruda-article,tikz}
 \usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
 \addbibresource{bib/references.bib}
+\input{figures/generated/rc-discharge}
 \input{metadata}
 
 \begin{document}
 \maketitle
+\input{sections/abstract}
 \input{sections/introduction}
 \input{sections/mathematical-concepts}
+\input{sections/results}
 \input{sections/reproducibility}
+\input{sections/discussion}
 \printbibliography
 \end{document}

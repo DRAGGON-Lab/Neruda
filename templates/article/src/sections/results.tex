@@ -1,0 +1,21 @@
+\section{Synthetic predictions}
+
+The chosen circuit starts at \nerudaquantity{\nerudaRCInitial}{\volt} with
+a \nerudaquantity{\nerudaRCResistance}{\kilo\ohm} resistor and a
+\nerudaquantity{\nerudaRCCapacitance}{\milli\farad} capacitor. The time
+constant is \nerudaquantity{\nerudaRCTau}{\second}. At that time,
+Equation~\eqref{eq:discharge} predicts
+\nerudaquantity{\nerudaRCOneTau}{\volt}. On the shared comparison grid,
+the largest absolute difference between the analytic and forward Euler
+predictions is \nerudaquantity{\nerudaRCMaxError}{\volt} at
+\nerudaquantity{\nerudaRCErrorTime}{\second} (Figure~\ref{fig:discharge}).
+
+\begin{figure}[htbp]
+  \centering
+  \nerudaRCplot
+  \caption{Synthetic capacitor voltage after disconnection. The solid
+    curve is the analytic prediction. Open markers give the forward Euler
+    prediction on the time grid. Dashed lines connect successive markers
+    to guide the eye.}
+  \label{fig:discharge}
+\end{figure}

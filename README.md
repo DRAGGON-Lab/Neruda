@@ -26,8 +26,10 @@ python3 scripts/scaffold.py slides research-talk --parent "/absolute/path/to/Pro
 
 Each new project has its own LaTeX sources, driver, native lock and README.
 Use its README to select the provisioned TeX Live tree and Biber executable
-and to run preflight, build and output checks. Both starters use a synthetic
-worked example. The article README includes an explicit figure-generation step. See the [N1.3 verification record](docs/n1-3-scaffold.md).
+and to run preflight, explicit figure generation, build and output checks.
+The article, presentation and white handout compare the same synthetic
+capacitor-discharge predictions. Each starter includes scientific writing,
+notation and review guidance. [Shared design and theme options](docs/n1-3b-design.md)
 
 | Document | Purpose |
 |---|---|
