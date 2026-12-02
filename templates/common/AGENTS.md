@@ -14,6 +14,8 @@ Explain units, domains and assumptions where relevant. Use the
 [scientific writing guide](docs/writing-guide.md) for the abstract and
 manuscript, and the [notation catalogue](docs/notation.md) for examples.
 
+For Beamer slides, use the approved palette and theme copied into src/. Use the semantic block types from the presentation README. Keep brand and block colors as supplied. New tints, local overrides, and changes to the shared palette require explicit maintainer approval.
+
 Inspect the TeX and Biber logs and every PDF page before handoff. For slides,
 check the presentation and handout, including the visibility of overlay content.
 Keep sensitive research, local build receipts and any private inputs in the

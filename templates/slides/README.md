@@ -14,6 +14,8 @@ and [review instructions](docs/review.md).
 - Use `exampleblock` (green) for an example or supporting detail.
 - Reserve `alertblock` (orange) for a key highlight or an important caveat.
 
+The shared theme supplies the exact approved header colors from [the project palette](src/neruda-palette.sty). Use the block environments directly. Palette changes and local overrides require maintainer approval.
+
 Give every block a descriptive heading so its purpose is clear in a grayscale
 handout.
 
