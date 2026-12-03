@@ -8,16 +8,42 @@ slide margins with `\usetheme[margin=10mm]{Neruda}` in `src/presentation.tex`.
 See the [writing guide](docs/writing-guide.md), [notation catalogue](docs/notation.md)
 and [review instructions](docs/review.md).
 
+Use the [DRAGGON Lab branding assets](src/branding/README.md) when the document needs the lab logo.
+
+## Text box colors
+
+- Use `block` (purple) for the main point, definition, or result.
+- Use `exampleblock` (green) for an example or supporting detail.
+- Reserve `alertblock` (orange) for a key highlight or an important caveat.
+
+The shared theme supplies the exact approved header colors from [the project palette](src/neruda-palette.sty). Use the block environments directly. Palette changes and local overrides require maintainer approval.
+
+Give every block a descriptive heading so its purpose is clear in a grayscale
+handout.
+
 ## Section dividers
 
 Start each main section with `\section{Section title}` in `src/presentation.tex`.
-The starter adds a divider with that title and the theme’s violet and green
-rule. Dividers are unnumbered and use a white background in the handout.
+The starter adds an unnumbered divider with that title, the theme’s violet
+and green rule, and a green stripe at the right edge. Handout dividers use a
+white background.
 
 To enable the same dividers in an existing deck that uses the Neruda theme,
 add this line to its preamble.
 
     \AtBeginSection[]{\nerudasectionframe}
+
+## Optional logo on opening, divider, and closing slides
+
+Set the identity logo template in the preamble to place the supplied mark
+on frames made by `\nerudatitleframe` and `\nerudasectionframe`.
+
+    \setbeamertemplate{neruda identity logo}{%
+      \includegraphics[width=9mm]{branding/draggon-logo.pdf}%
+    }
+
+The theme insets the logo 5 mm from the bottom and the inside edge of the
+right stripe. The same inset applies from the page edges in handouts.
 
 ## Build on the provisioned Apple Silicon Mac
 

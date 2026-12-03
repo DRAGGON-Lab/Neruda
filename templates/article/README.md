@@ -7,6 +7,8 @@ idealised capacitor discharge. Edit `src/metadata.tex`, the files in
 See the [writing guide](docs/writing-guide.md), [notation catalogue](docs/notation.md)
 and [review instructions](docs/review.md).
 
+Use the [DRAGGON Lab branding assets](src/branding/README.md) when the document needs the lab logo.
+
 ## Build on the provisioned Apple Silicon Mac
 
 Use Python 3.9 or later. From this project's root, set both dependency paths
