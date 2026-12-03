@@ -112,3 +112,84 @@ verify model-article src/main.tex
 verify model-slides src/main.tex
 verify model-slides src/handout.tex
 ```
+
+## Research manuscript workflow verification
+
+On 3 December 2026, the Apple Silicon preflight passed on macOS 27.2.1
+(26B131) with Python 3.9.6 and the pinned MacTeX 2026 stack. The baseline
+used the clean revision `2e6c37eec6de6b9c2e8629a7168ef73d5348ef1c`. The checks
+for the updated starter used that revision plus the implementation patch
+with SHA-256 `c3f7cb807bd2cae21af54165cf9845cab33a5dedd4cd12ae69e9256f96c82e2a`.
+The updated scaffolds recorded the initial bundle digest
+`6d2b885baad65629d2402a31d9c043e15d48942d106ddb5f07c15dec5abb7639`.
+
+Both behavioral suites passed (53 repository tests and 45 compatibility
+tests). The exact inventory test checks the declarations file and its
+initial hash in articles and verifies their absence in slides.
+
+The smoke builds used fresh projects with paths containing spaces. The
+updated example used the README's figure generation and build commands.
+The synthetic drafts followed the conversion steps and kept their original
+`scaffold-origin.json` bytes. The uncited draft used `--bibliography none`
+with `NERUDA_BIBER` unset. The cited draft resolved a verified reference to
+the installed LaTeX author guide and printed one completed declaration.
+Changing only the citation key caused both `build` and `check` to exit 1.
+
+| PDF | Build and check | Pages | SHA-256 |
+| --- | --- | ---: | --- |
+| Baseline capacitor | Pass | 3 | `7c34a5ea5a88aa562384773e8ad50485d6f694fb70d0be17e8192ee5afc93013` |
+| Updated capacitor | Pass | 3 | `6dd44cfcf916d91767d2b415d04625fe9a9cb6a1f7595876eecd1eaa9c61736d` |
+| Uncited draft | Pass | 1 | `18d443f51594740a972396dd0bd3bcf2b39b05b2ab6638dc9edecf4418f1fc7a` |
+| Cited draft | Pass | 1 | `8dd4b0ab42651efdec51bf1adaa7d7f3e29d09ba1b0bc6ab4b8e9b2c3d22d449` |
+| Broken citation diagnostic PDF | Expected failure | 1 | `8a95ea28402c148b9e73c8aaa757943420dc1a9e6afe6c11fc2677c044150676` |
+
+The final TeX logs and applicable Biber logs were inspected. Both capacitor
+runs reported the expected `epstopdf` warning with shell escape disabled.
+All runs emitted the same latexmk startup warning about an uninitialized
+value. The successful runs had resolved references and no overfull boxes.
+PDFKit rendered every page at 1500 pixels wide for color and grayscale
+inspection. Each of the three capacitor pages matched pixel for pixel in
+both modes. The visual pass checked the title and optional date, affiliations,
+equation definitions, plot and table legibility, references and declarations.
+
+The local review manifest records the exact commands, input hashes, raw
+receipts, logs, PDFs and rendered page hashes. The review directory is
+`.tools/paper-starter/review` in the original workspace. Independent review
+and maintainer acceptance are pending.
+
+### Article branding follow-up
+
+On 3 December 2026, a fresh `capacitor-branded` scaffold passed the pinned
+preflight, figure generation, build and output check using the article README
+commands. All 53 repository tests passed. The article uses the lab's existing
+[vector mark](../tex/branding/README.md) above the lab name
+and the slide theme's 8 mm green accent at the right end of the title rule.
+The final TeX and Biber logs show resolved references and the expected
+shell-escape warning from `epstopdf`. PDFKit inspection confirmed the new
+header on page 1 and zero changed color pixels on pages 2 and 3 compared
+with the pre-branding article.
+
+The three-page PDF has SHA-256
+`7b7abf2ee75f33cc9c2a9511bbf421301e5fc69ace45786388fc0ce58fa4129a`.
+The raw build receipt has SHA-256
+`612a2c6ac3ded405edd03dd16715d9e36ab02397e7dd681e1502c81920bd000e`.
+The local review directory contains the logs, rendered pages, preflight and
+run path under `article-branding`.
+
+The centered logo revision aligns the mark over the lab name in the top-left
+header. A fresh `capacitor-centered` scaffold passed native preflight, build
+and output checks, and all 53 repository tests passed. Page 1 was visually
+checked and pages 2 and 3 matched the preceding branded PDF pixel for pixel.
+The updated PDF SHA-256 is
+`8b2267083ed2f82df902ce3ee3215e55f5e955e1dd68915098b92664ca4bae6b`.
+The local `article-centered` review directory records the run path and checks.
+
+The header revision puts the logo and lab name in the first-page top margin.
+The `capacitor-header` project selects Futura Medium for the lab name via its
+metadata and declares the local macOS font with `--external-inputs`. The
+standalone scaffold defaults to the pinned Latin Modern fonts. Native
+preflight, build, output checks and all 53 repository tests passed. Page 1
+was visually checked and pages 2 and 3 matched the preceding PDF pixel for
+pixel. The delivered PDF SHA-256 is
+`a5ef2f974291e2d3e2ff46db7f548af2173e3dca7e8503cae13672bef1981569`.
+The local `article-header` review directory records the run path and checks.

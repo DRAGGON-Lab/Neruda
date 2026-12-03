@@ -1,9 +1,14 @@
 \documentclass[11pt]{article}
-\usepackage{neruda-article,tikz,booktabs}
-\usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
-\addbibresource{bib/references.bib}
+\usepackage{neruda-article}
+
+% BEGIN CAPACITOR EXAMPLE
+\usepackage{tikz,booktabs}
 \input{figures/rc-schematic}
 \input{figures/generated/rc-discharge}
+% END CAPACITOR EXAMPLE
+
+\usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
+\addbibresource{bib/references.bib}
 \input{metadata}
 
 \begin{document}
@@ -14,5 +19,6 @@
 \input{sections/results}
 \input{sections/reproducibility}
 \input{sections/discussion}
+\input{sections/declarations}
 \printbibliography
 \end{document}

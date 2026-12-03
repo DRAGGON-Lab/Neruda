@@ -2,6 +2,7 @@
 \ProvidesPackage{neruda-article}[2026/12/02 v0.1 DRAGGON article layout]
 \RequirePackage{neruda,neruda-palette}
 \RequirePackage[a4paper,margin=28mm]{geometry}
+\RequirePackage{graphicx}
 \RequirePackage{microtype}
 \RequirePackage{hyperref}
 \hypersetup{colorlinks,linkcolor=DRAGGONDeepViolet,citecolor=DRAGGONDeepViolet,
@@ -13,17 +14,30 @@
 \renewcommand{\section}{\@startsection{section}{1}{0pt}%
   {-2.5ex plus -.8ex minus -.2ex}{.8ex plus .2ex}%
   {\normalfont\sffamily\large\bfseries\color{DRAGGONInk}}}
+\newcommand{\nerudalabfont}{\sffamily\bfseries}
 \renewcommand{\maketitle}{%
+  \vbox to 0pt{%
+    \vss
+    \hbox{%
+      \small\nerudalabfont\color{DRAGGONMuted}%
+      \IfFileExists{branding/draggon-logo.pdf}{%
+        \shortstack[c]{\includegraphics[width=9mm]{branding/draggon-logo.pdf}\\[.45em]\nerudalab}%
+      }{\nerudalab}%
+    }%
+    \kern 4mm
+  }%
+  \nointerlineskip
   {\sffamily
-    {\small\bfseries\color{DRAGGONMuted}\nerudalab\par}%
-    \vspace{.75em}%
     {\LARGE\bfseries\@title\par}%
     \vspace{.5em}%
     \ifx\@author\@empty\else{\small\@author\par}\fi
     \ifx\@date\@empty\else{\small\@date\par}\fi
   }%
   \vspace{.55em}%
-  {\color{DRAGGONViolet}\hrule height .8pt}%
+  \hbox{%
+    {\color{DRAGGONViolet}\rule{\dimexpr\linewidth-8mm\relax}{.8pt}}%
+    {\color{DRAGGONGreen}\rule{8mm}{.8pt}}%
+  }%
   \vspace{.65em}%
 }
 \endinput

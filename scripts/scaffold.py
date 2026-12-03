@@ -46,6 +46,7 @@ PROFILES = {
         "src/sections/results.tex",
         "src/sections/reproducibility.tex",
         "src/sections/discussion.tex",
+        "src/sections/declarations.tex",
     ),
     "slides": (
         "README.md",
