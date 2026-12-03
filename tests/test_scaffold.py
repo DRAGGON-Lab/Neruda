@@ -43,6 +43,7 @@ ARTICLE = (
     "src/sections/introduction.tex",
     "src/sections/mathematical-concepts.tex", "src/sections/results.tex",
     "src/sections/reproducibility.tex", "src/sections/discussion.tex",
+    "src/sections/declarations.tex",
 )
 SLIDES = (
     "README.md", "src/main.tex", "src/handout.tex", "src/presentation.tex", "src/metadata.tex",
