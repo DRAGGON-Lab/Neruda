@@ -1,5 +1,9 @@
 # Neruda
 
+<img src="docs/assets/neruda-logo.png" alt="Neruda logo, a pencil portrait of Pablo Neruda" width="200">
+
+> Puedo escribir los papers mas lindos esta noche...
+
 **A reproducible scientific communication framework**
 
 Neruda is DRAGGON Lab's LaTeX-first infrastructure for building traceable scientific manuscripts, presentations and figures. It treats scientific documents as versioned, reviewable build products: content, bibliography, mathematical notation, figure source, data references, compiler and generated artifacts have explicit identities.
