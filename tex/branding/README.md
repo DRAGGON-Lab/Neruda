@@ -1,6 +1,6 @@
 # DRAGGON Lab logo
 
-The original [SVG](draggon-logo.svg) is the canonical mark. Use the
+The [SVG](draggon-logo.svg) is the canonical mark. Use the
 [transparent vector PDF](draggon-logo.pdf) for LaTeX. Fresh Neruda article
 and slide projects include both files under src/branding for optional use.
 
@@ -14,15 +14,17 @@ SVG converter or shell escape.
 
 ## Provenance
 
-The lab supplied the SVG from public/branding/draggon-logo.svg in the
+The original SVG came from public/branding/draggon-logo.svg in the
 [DRAGGON Lab website source](https://github.com/DRAGGON-Lab/draggon-lab.github.io/blob/a4533410f11d07a8d3cf3e3ba19607060882ba27/public/branding/draggon-logo.svg).
+On 5 December 2026 the lab supplied the revised SVG to correct the cut at
+the bottom of the mark. The bundled SVG preserves the supplied bytes.
 The logo is reserved DRAGGON Lab branding. Its use follows the lab's
 approval and remains subject to its branding terms.
 
 | Asset | SHA-256 |
 | --- | --- |
-| SVG | 51e7e98ff71ae8bfd193f8efa7b1bfffdff664660e4ce0021a3e4335e0710dae |
-| Vector PDF | befc6b242844fa19c0765fdbc5e6f83acdf3e03136c00155d4f7350efd7771e5 |
+| SVG | b3cacceadcf0b58cadf74fa8eb8fed155242406b4055d22caf787c6eed75469d |
+| Vector PDF | f0d02da8fe17272ec835bef66a80bb15468cbfc7e77a2a70418fd904e90de106 |
 
 The checked-in PDF was exported with rsvg-convert 2.63.4 and Cairo 1.18.6.
 To reproduce it with those tools, run from this directory.
